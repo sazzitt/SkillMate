@@ -10,6 +10,7 @@
     "test": "npx tsx --test test/ai-matching.test.ts"
   },
   "dependencies": {
+    "@types/three": "^0.188.0",
     "axios": "^1.7.9",
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",
@@ -17,7 +18,8 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.2",
     "socket.io-client": "^4.8.1",
-    "tailwind-merge": "^2.6.0"
+    "tailwind-merge": "^2.6.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
