@@ -27,11 +27,13 @@ import { AiMatchPage } from './pages/AiMatchPage';
 export const App: React.FC = () => {
   return (
     <Routes>
-      {/* Public Pages */}
+      {/* Full-bleed Landing & Auth Pages */}
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+
+      {/* Public & App Shell Pages */}
       <Route element={<Layout />}>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
         <Route path="/match" element={<AiMatchPage />} />
         <Route path="/ai/match" element={<Navigate to="/match" replace />} />
         <Route path="/discover/ai" element={<Navigate to="/match" replace />} />
