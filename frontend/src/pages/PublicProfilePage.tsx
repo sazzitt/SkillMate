@@ -141,8 +141,8 @@ export const PublicProfilePage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-2" />
+      <div className="min-h-[50vh] flex flex-col items-center justify-center text-[#78716c]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f3835] mb-2" />
         <p className="text-sm font-medium">Loading student profile...</p>
       </div>
     );
@@ -150,10 +150,10 @@ export const PublicProfilePage: React.FC = () => {
 
   if (!profile) {
     return (
-      <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+      <div className="bg-[#fbfaf6] rounded-2xl p-12 text-center border border-[#111110]/15">
         <UserIcon className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-        <h3 className="text-lg font-bold text-slate-800">Student Profile Not Found</h3>
-        <Link to="/discover/students" className="mt-4 inline-block text-xs font-bold text-indigo-600 hover:underline">
+        <h3 className="text-lg font-bold text-[#1d1c19]">Student Profile Not Found</h3>
+        <Link to="/discover/students" className="mt-4 inline-block text-xs font-bold text-[#0f3835] hover:underline">
           ← Back to Students
         </Link>
       </div>
@@ -164,27 +164,27 @@ export const PublicProfilePage: React.FC = () => {
     <div className="max-w-4xl mx-auto space-y-6">
       <Link
         to="/discover/students"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#57534e] hover:text-[#0f3835] transition"
       >
         <ChevronLeft className="w-4 h-4" />
         <span>Back to student directory</span>
       </Link>
 
       {/* Main Header Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 pb-6 border-b border-slate-100">
+      <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 pb-6 border-b border-[#111110]/10">
           <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div className="w-20 h-20 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-700 flex items-center justify-center font-black text-2xl shadow-inner">
+            <div className="w-20 h-20 rounded-2xl bg-[#0f3835]/[0.07] border-2 border-[#0f3835]/20 text-[#0f3835] flex items-center justify-center font-black text-2xl shadow-inner">
               {profile.name.charAt(0)}
             </div>
 
             <div>
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <h1 className="text-2xl font-black text-slate-900 tracking-tight">{profile.name}</h1>
+                <h1 className="text-2xl font-black text-[#111110] tracking-tight">{profile.name}</h1>
                 <VerifiedBadge status={profile.verificationStatus} />
               </div>
 
-              <p className="text-sm text-slate-600 font-medium mt-1">
+              <p className="text-sm text-[#3f3c37] font-medium mt-1">
                 {profile.college?.name || 'Mumbai College Student'}
               </p>
 
@@ -194,7 +194,7 @@ export const PublicProfilePage: React.FC = () => {
                   approximateArea={profile.approximateArea}
                 />
                 {profile.major && (
-                  <span className="text-xs text-slate-500 flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded-md font-medium">
+                  <span className="text-xs text-[#57534e] flex items-center gap-1 bg-[#eae2d3] px-2 py-0.5 rounded-md font-medium">
                     <GraduationCap className="w-3.5 h-3.5" />
                     {profile.major} {profile.gradYear ? `'${String(profile.gradYear).slice(2)}` : ''}
                   </span>
@@ -213,7 +213,7 @@ export const PublicProfilePage: React.FC = () => {
                   }
                   setRequestModalOpen(true);
                 }}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Direct Request</span>
@@ -221,7 +221,7 @@ export const PublicProfilePage: React.FC = () => {
 
               <button
                 onClick={handleStartChat}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#eae2d3] hover:bg-[#dfd6c5] text-[#1d1c19] font-bold text-xs transition flex items-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Message</span>
@@ -229,7 +229,7 @@ export const PublicProfilePage: React.FC = () => {
 
               <button
                 onClick={() => setBlockModalOpen(true)}
-                className="p-2 text-slate-400 hover:text-slate-600 rounded-xl hover:bg-slate-100 transition"
+                className="p-2 text-[#78716c] hover:text-[#111110] rounded-xl hover:bg-[#eae2d3] transition"
                 title="Block User"
               >
                 <Ban className="w-4 h-4" />
@@ -237,7 +237,7 @@ export const PublicProfilePage: React.FC = () => {
 
               <button
                 onClick={() => setReportModalOpen(true)}
-                className="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-slate-100 transition"
+                className="p-2 text-[#78716c] hover:text-rose-600 rounded-xl hover:bg-[#eae2d3] transition"
                 title="Report Safety Issue"
               >
                 <ShieldAlert className="w-4 h-4" />
@@ -249,8 +249,8 @@ export const PublicProfilePage: React.FC = () => {
         {/* Bio */}
         {profile.bio && (
           <div>
-            <h3 className="text-xs font-bold uppercase text-slate-400 mb-2">About</h3>
-            <p className="text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <h3 className="text-xs font-bold uppercase text-[#78716c] mb-2">About</h3>
+            <p className="text-sm text-[#3f3c37] leading-relaxed bg-[#f4f0e8] p-4 rounded-xl border border-[#111110]/10">
               {profile.bio}
             </p>
           </div>
@@ -258,56 +258,56 @@ export const PublicProfilePage: React.FC = () => {
 
         {/* Reputation Metrics Grid */}
         <div>
-          <h3 className="text-xs font-bold uppercase text-slate-400 mb-3">Reputation & Track Record</h3>
+          <h3 className="text-xs font-bold uppercase text-[#78716c] mb-3">Reputation & Track Record</h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
-              <div className="flex items-center justify-center gap-1 text-lg font-black text-slate-900">
+            <div className="p-4 rounded-xl bg-[#f4f0e8] border border-[#111110]/10 text-center">
+              <div className="flex items-center justify-center gap-1 text-lg font-black text-[#111110]">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                 <span>{reputation?.averageRating ? reputation.averageRating.toFixed(1) : '5.0'}</span>
               </div>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-[#57534e]">
                 {reputation?.totalRatings || 0} peer rating{(reputation?.totalRatings || 0) === 1 ? '' : 's'}
               </span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
-              <div className="text-lg font-black text-slate-900">
+            <div className="p-4 rounded-xl bg-[#f4f0e8] border border-[#111110]/10 text-center">
+              <div className="text-lg font-black text-[#111110]">
                 {reputation?.completedTasksCount || 0}
               </div>
-              <span className="text-[11px] text-slate-500">Tasks Completed</span>
+              <span className="text-[11px] text-[#57534e]">Tasks Completed</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+            <div className="p-4 rounded-xl bg-[#f4f0e8] border border-[#111110]/10 text-center">
               <div className="text-lg font-black text-emerald-600">
                 {reputation?.completionRate ? Math.round(reputation.completionRate) : 100}%
               </div>
-              <span className="text-[11px] text-slate-500">Completion Rate</span>
+              <span className="text-[11px] text-[#57534e]">Completion Rate</span>
             </div>
 
-            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
-              <div className="text-lg font-black text-indigo-600">
+            <div className="p-4 rounded-xl bg-[#f4f0e8] border border-[#111110]/10 text-center">
+              <div className="text-lg font-black text-[#0f3835]">
                 {reputation?.reliabilityScore ? Math.round(reputation.reliabilityScore) : 100}%
               </div>
-              <span className="text-[11px] text-slate-500">Reliability Score</span>
+              <span className="text-[11px] text-[#57534e]">Reliability Score</span>
             </div>
           </div>
         </div>
 
         {/* Skills Section */}
         <div>
-          <h3 className="text-xs font-bold uppercase text-slate-400 mb-3">Skills Offered</h3>
+          <h3 className="text-xs font-bold uppercase text-[#78716c] mb-3">Skills Offered</h3>
           {profile.skills?.length === 0 ? (
-            <p className="text-xs text-slate-400 italic">No skills listed yet.</p>
+            <p className="text-xs text-[#78716c] italic">No skills listed yet.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {profile.skills?.map((s) => (
                 <div
                   key={s.id}
-                  className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl border border-[#111110]/15 bg-[#f4f0e8]/60 flex items-center justify-between gap-2"
                 >
                   <div>
-                    <div className="text-sm font-bold text-slate-900">{s.name}</div>
-                    <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md capitalize">
+                    <div className="text-sm font-bold text-[#111110]">{s.name}</div>
+                    <span className="text-[11px] font-semibold text-[#0f3835] bg-[#0f3835]/10 px-2 py-0.5 rounded-md capitalize">
                       {s.level.toLowerCase()}
                     </span>
                   </div>
@@ -325,22 +325,22 @@ export const PublicProfilePage: React.FC = () => {
 
         {/* Availability Schedule */}
         <div>
-          <h3 className="text-xs font-bold uppercase text-slate-400 mb-3">Weekly Free Hours</h3>
+          <h3 className="text-xs font-bold uppercase text-[#78716c] mb-3">Weekly Free Hours</h3>
           {profile.availability?.length === 0 ? (
-            <p className="text-xs text-slate-400 italic">No recurring availability posted.</p>
+            <p className="text-xs text-[#78716c] italic">No recurring availability posted.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
               {profile.availability?.map((a) => (
                 <div
                   key={a.id}
-                  className="p-3 rounded-xl border border-slate-100 bg-slate-50 flex items-center gap-2.5 text-xs"
+                  className="p-3 rounded-xl border border-[#111110]/10 bg-[#f4f0e8] flex items-center gap-2.5 text-xs"
                 >
-                  <Calendar className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <Calendar className="w-4 h-4 text-[#0f3835] shrink-0" />
                   <div>
-                    <div className="font-bold text-slate-900">
+                    <div className="font-bold text-[#111110]">
                       {a.specificDate || (a.dayOfWeek !== null && a.dayOfWeek !== undefined ? DAYS[a.dayOfWeek] : 'Scheduled Slot')}
                     </div>
-                    <div className="text-slate-500 font-semibold">{a.startTime} – {a.endTime}</div>
+                    <div className="text-[#57534e] font-semibold">{a.startTime} – {a.endTime}</div>
                   </div>
                 </div>
               ))}
@@ -357,7 +357,7 @@ export const PublicProfilePage: React.FC = () => {
       >
         <form onSubmit={handleDirectRequest} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Request Title
             </label>
             <input
@@ -366,18 +366,18 @@ export const PublicProfilePage: React.FC = () => {
               placeholder="e.g. 1-on-1 tutoring on DSA Dynamic Programming"
               value={reqTitle}
               onChange={(e) => setReqTitle(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Type of Request
             </label>
             <select
               value={reqType}
               onChange={(e) => setReqType(e.target.value as RequestType)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
             >
               <option value="PAID">Paid Tutoring / Task</option>
               <option value="SKILL_EXCHANGE">Skill Exchange</option>
@@ -387,7 +387,7 @@ export const PublicProfilePage: React.FC = () => {
 
           {reqType === 'PAID' && (
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                 Proposed Compensation (₹ INR)
               </label>
               <input
@@ -396,13 +396,13 @@ export const PublicProfilePage: React.FC = () => {
                 step="50"
                 value={budget}
                 onChange={(e) => setBudget(Number(e.target.value))}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Details & Goals
             </label>
             <textarea
@@ -411,7 +411,7 @@ export const PublicProfilePage: React.FC = () => {
               placeholder="Explain the topic, assignment, or project deliverables..."
               value={reqDesc}
               onChange={(e) => setReqDesc(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
             />
           </div>
 
@@ -419,14 +419,14 @@ export const PublicProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setRequestModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm"
+              className="px-4 py-2 rounded-xl text-[#3f3c37] hover:bg-[#eae2d3] font-bold text-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submittingReq}
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-sm shadow-sm transition disabled:opacity-50"
             >
               {submittingReq ? 'Sending...' : 'Send Request'}
             </button>
@@ -441,13 +441,13 @@ export const PublicProfilePage: React.FC = () => {
         title={`Block ${profile.name}?`}
       >
         <div className="space-y-4">
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-[#3f3c37] leading-relaxed">
             Blocking is unilateral and silent. You will no longer discover each other, see each other's requests, or be able to exchange messages.
           </p>
           <div className="flex justify-end gap-3 pt-2">
             <button
               onClick={() => setBlockModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm"
+              className="px-4 py-2 rounded-xl text-[#3f3c37] hover:bg-[#eae2d3] font-bold text-sm"
             >
               Cancel
             </button>
@@ -470,13 +470,13 @@ export const PublicProfilePage: React.FC = () => {
       >
         <form onSubmit={handleSubmitReport} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Report Reason
             </label>
             <select
               value={reportCategory}
               onChange={(e) => setReportCategory(e.target.value as ReportCategory)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
             >
               <option value="HARASSMENT">Harassment or Abusive Behavior</option>
               <option value="FAKE_PROFILE">Fake Student Profile</option>
@@ -487,7 +487,7 @@ export const PublicProfilePage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Incident Details
             </label>
             <textarea
@@ -496,7 +496,7 @@ export const PublicProfilePage: React.FC = () => {
               placeholder="Describe the issue with specific context..."
               value={reportDesc}
               onChange={(e) => setReportDesc(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
             />
           </div>
 
@@ -504,7 +504,7 @@ export const PublicProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setReportModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm"
+              className="px-4 py-2 rounded-xl text-[#3f3c37] hover:bg-[#eae2d3] font-bold text-sm"
             >
               Cancel
             </button>

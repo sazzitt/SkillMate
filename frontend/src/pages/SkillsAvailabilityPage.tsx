@@ -226,8 +226,8 @@ export const SkillsAvailabilityPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-2" />
+      <div className="min-h-[50vh] flex flex-col items-center justify-center text-[#78716c]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f3835] mb-2" />
         <p className="text-sm font-medium">Loading daily schedule...</p>
       </div>
     );
@@ -237,23 +237,23 @@ export const SkillsAvailabilityPage: React.FC = () => {
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-          <CalendarCheck className="w-7 h-7 text-indigo-600" />
+        <h1 className="text-2xl font-black text-[#111110] tracking-tight flex items-center gap-2.5">
+          <CalendarCheck className="w-7 h-7 text-[#0f3835]" />
           Daily Schedule
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-[#57534e] text-sm mt-1">
           Plan your daily activities, set exact hours, and configure specific details for each task.
         </p>
       </div>
 
       {/* Date Selector Card */}
-      <section className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="bg-[#fbfaf6] rounded-2xl p-6 border border-[#111110]/15 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="p-2.5 rounded-xl bg-[#0f3835]/[0.07] text-[#0f3835]">
             <Calendar className="w-5 h-5" />
           </div>
           <div>
-            <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+            <span className="block text-xs font-bold uppercase tracking-wider text-[#57534e]">
               Date
             </span>
             <div className="flex items-center gap-2 mt-0.5">
@@ -267,15 +267,15 @@ export const SkillsAvailabilityPage: React.FC = () => {
                     setEditingId(null);
                   }
                 }}
-                className="font-bold text-slate-900 text-sm bg-transparent border border-slate-200 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                className="font-bold text-[#111110] text-sm bg-transparent border border-[#111110]/15 rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] cursor-pointer"
               />
               <button
                 type="button"
                 onClick={() => setSelectedDate(getTodayString())}
                 className={`text-xs px-2.5 py-1 rounded-md font-semibold transition ${
                   selectedDate === getTodayString()
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    ? 'bg-[#111110] text-white shadow-xs'
+                    : 'bg-[#eae2d3] text-[#3f3c37] hover:bg-[#dfd6c5]'
                 }`}
               >
                 Today
@@ -292,7 +292,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
               setShowAddForm(!showAddForm);
               setEditingId(null);
             }}
-            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-100 transition flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-sm shadow-md shadow-none transition flex items-center justify-center gap-2"
           >
             {showAddForm ? (
               <>
@@ -311,16 +311,16 @@ export const SkillsAvailabilityPage: React.FC = () => {
 
       {/* Add Activity Form */}
       {showAddForm && (
-        <section className="bg-white rounded-2xl p-6 border-2 border-indigo-100 shadow-md space-y-4 animate-in fade-in zoom-in-95 duration-150">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Plus className="w-4 h-4 text-indigo-600" />
+        <section className="bg-[#fbfaf6] rounded-2xl p-6 border-2 border-[#0f3835]/15 shadow-md space-y-4 animate-in fade-in zoom-in-95 duration-150">
+          <div className="flex items-center justify-between border-b border-[#111110]/10 pb-3">
+            <h3 className="text-base font-bold text-[#111110] flex items-center gap-2">
+              <Plus className="w-4 h-4 text-[#0f3835]" />
               <span>Add Activity for {formattedSelectedDate}</span>
             </h3>
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="text-slate-400 hover:text-slate-600 p-1 rounded-lg"
+              className="text-[#78716c] hover:text-[#111110] p-1 rounded-lg"
             >
               <X className="w-4 h-4" />
             </button>
@@ -330,8 +330,8 @@ export const SkillsAvailabilityPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Start Time */}
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#0f3835]" />
                   <span>Start Time</span>
                 </label>
                 <input
@@ -339,14 +339,14 @@ export const SkillsAvailabilityPage: React.FC = () => {
                   required
                   value={newStartTime}
                   onChange={(e) => setNewStartTime(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                  className="w-full px-3 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm font-semibold text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
                 />
               </div>
 
               {/* End Time */}
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#0f3835]" />
                   <span>End Time</span>
                 </label>
                 <input
@@ -354,21 +354,21 @@ export const SkillsAvailabilityPage: React.FC = () => {
                   required
                   value={newEndTime}
                   onChange={(e) => setNewEndTime(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                  className="w-full px-3 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm font-semibold text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
                 />
               </div>
             </div>
 
             {/* Activity Selection */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5 flex items-center gap-1.5">
-                <Tag className="w-3.5 h-3.5 text-indigo-500" />
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5 flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5 text-[#0f3835]" />
                 <span>Activity / Task</span>
               </label>
               <select
                 value={newActivity}
                 onChange={(e) => setNewActivity(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                className="w-full px-3.5 py-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm font-medium text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
               >
                 {COMMON_ACTIVITIES.map((act) => (
                   <option key={act} value={act}>
@@ -384,15 +384,15 @@ export const SkillsAvailabilityPage: React.FC = () => {
                   placeholder="Enter custom activity or task title..."
                   value={newCustomActivity}
                   onChange={(e) => setNewCustomActivity(e.target.value)}
-                  className="w-full mt-2 px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                  className="w-full mt-2 px-3.5 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
                 />
               )}
             </div>
 
             {/* Specific Options / Details */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5 flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-indigo-500" />
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5 flex items-center gap-1.5">
+                <FileText className="w-3.5 h-3.5 text-[#0f3835]" />
                 <span>Specific Options / Details</span>
               </label>
               <textarea
@@ -400,7 +400,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
                 placeholder="e.g. Chapter 4 review, algorithm problem sets, or project meeting notes..."
                 value={newDetails}
                 onChange={(e) => setNewDetails(e.target.value)}
-                className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                className="w-full px-3.5 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
               />
             </div>
 
@@ -409,14 +409,14 @@ export const SkillsAvailabilityPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition"
+                className="px-4 py-2 rounded-xl border border-[#111110]/15 text-[#3f3c37] hover:bg-[#111110]/[0.04] text-sm font-semibold transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingNew}
-                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-100 disabled:opacity-50 transition flex items-center gap-1.5"
+                className="px-5 py-2 rounded-xl bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-sm shadow-md shadow-none disabled:opacity-50 transition flex items-center gap-1.5"
               >
                 {savingNew ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -432,31 +432,31 @@ export const SkillsAvailabilityPage: React.FC = () => {
 
       {/* Daily Schedule List (Ordered by Start Time) */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div className="flex items-center justify-between border-b border-[#111110]/15 pb-3">
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-lg font-bold text-slate-900">
+            <Clock className="w-5 h-5 text-[#0f3835]" />
+            <h2 className="text-lg font-bold text-[#111110]">
               Schedule for {formattedSelectedDate}
             </h2>
-            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#0f3835]/[0.07] text-[#0f3835]">
               {dailyActivities.length} {dailyActivities.length === 1 ? 'Activity' : 'Activities'}
             </span>
           </div>
         </div>
 
         {dailyActivities.length === 0 ? (
-          <div className="bg-white rounded-2xl p-10 border border-slate-200 shadow-sm text-center text-slate-400 space-y-3">
-            <CalendarCheck className="w-12 h-12 mx-auto text-indigo-200" />
+          <div className="bg-[#fbfaf6] rounded-2xl p-10 border border-[#111110]/15 shadow-sm text-center text-[#78716c] space-y-3">
+            <CalendarCheck className="w-12 h-12 mx-auto text-[#f0ebe1]/80" />
             <div>
-              <p className="text-sm font-bold text-slate-700">No activities scheduled for this date</p>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-sm font-bold text-[#3f3c37]">No activities scheduled for this date</p>
+              <p className="text-xs text-[#78716c] mt-1">
                 Click "+ Add Activity" above to configure your start time, end time, and task details.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowAddForm(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 text-xs font-bold transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f3835]/[0.07] text-[#0f3835] hover:bg-[#0f3835]/15 text-xs font-bold transition"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Schedule First Activity</span>
@@ -471,18 +471,18 @@ export const SkillsAvailabilityPage: React.FC = () => {
               return (
                 <div
                   key={activityItem.id}
-                  className={`bg-white rounded-2xl p-5 border transition shadow-sm space-y-4 ${
-                    isEditing ? 'border-indigo-500 ring-2 ring-indigo-100' : 'border-slate-200 hover:border-slate-300'
+                  className={`bg-[#fbfaf6] rounded-2xl p-5 border transition shadow-sm space-y-4 ${
+                    isEditing ? 'border-[#111110] ring-2 ring-indigo-100' : 'border-[#111110]/15 hover:border-[#111110]/30'
                   }`}
                 >
                   {/* Activity Header Bar */}
-                  <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div className="flex items-center justify-between gap-3 border-b border-[#111110]/10 pb-3">
                     <div className="flex items-center gap-2.5">
-                      <span className="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-extrabold uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded-md bg-[#111110] text-white text-xs font-extrabold uppercase tracking-wider">
                         Activity {idx + 1}
                       </span>
-                      <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-indigo-500" />
+                      <span className="text-xs font-bold text-[#3f3c37] flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#0f3835]" />
                         <span>
                           {activityItem.startTime} → {activityItem.endTime}
                         </span>
@@ -494,7 +494,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleStartEdit(activityItem)}
-                          className="p-1.5 text-slate-500 hover:text-indigo-600 rounded-lg hover:bg-indigo-50 transition"
+                          className="p-1.5 text-[#57534e] hover:text-[#0f3835] rounded-lg hover:bg-[#0f3835]/[0.08] transition"
                           title="Edit Activity"
                         >
                           <Edit2 className="w-4 h-4" />
@@ -505,7 +505,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
                         type="button"
                         disabled={isDeleting}
                         onClick={() => handleDeleteActivity(activityItem.id)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition"
+                        className="p-1.5 text-[#78716c] hover:text-rose-600 rounded-lg hover:bg-rose-50 transition"
                         title="Delete Activity"
                       >
                         {isDeleting ? (
@@ -522,7 +522,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
                     <div className="space-y-4 pt-1">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                          <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1">
                             Start Time
                           </label>
                           <input
@@ -530,11 +530,11 @@ export const SkillsAvailabilityPage: React.FC = () => {
                             required
                             value={editStartTime}
                             onChange={(e) => setEditStartTime(e.target.value)}
-                            className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                            className="w-full px-3 py-1.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-lg text-sm font-semibold text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6]"
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                          <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1">
                             End Time
                           </label>
                           <input
@@ -542,13 +542,13 @@ export const SkillsAvailabilityPage: React.FC = () => {
                             required
                             value={editEndTime}
                             onChange={(e) => setEditEndTime(e.target.value)}
-                            className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                            className="w-full px-3 py-1.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-lg text-sm font-semibold text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6]"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                        <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1">
                           Activity
                         </label>
                         <input
@@ -556,19 +556,19 @@ export const SkillsAvailabilityPage: React.FC = () => {
                           required
                           value={editActivity}
                           onChange={(e) => setEditActivity(e.target.value)}
-                          className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                          className="w-full px-3.5 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-lg text-sm text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold uppercase text-slate-600 mb-1">
+                        <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1">
                           Details
                         </label>
                         <textarea
                           rows={2}
                           value={editDetails}
                           onChange={(e) => setEditDetails(e.target.value)}
-                          className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                          className="w-full px-3.5 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-lg text-sm text-[#1d1c19] focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6]"
                         />
                       </div>
 
@@ -576,7 +576,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition"
+                          className="px-3.5 py-1.5 text-xs font-semibold text-[#3f3c37] hover:bg-[#eae2d3] rounded-lg transition"
                         >
                           Cancel
                         </button>
@@ -584,7 +584,7 @@ export const SkillsAvailabilityPage: React.FC = () => {
                           type="button"
                           disabled={savingEdit}
                           onClick={() => handleSaveEdit(activityItem.id)}
-                          className="px-4 py-1.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition flex items-center gap-1.5 shadow-xs"
+                          className="px-4 py-1.5 text-xs font-bold bg-[#111110] hover:bg-[#0f3835] text-white rounded-lg transition flex items-center gap-1.5 shadow-xs"
                         >
                           {savingEdit ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -598,20 +598,20 @@ export const SkillsAvailabilityPage: React.FC = () => {
                   ) : (
                     <div className="space-y-2">
                       <div>
-                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#78716c]">
                           Activity:
                         </span>
-                        <h4 className="text-base font-bold text-slate-900 mt-0.5">
+                        <h4 className="text-base font-bold text-[#111110] mt-0.5">
                           {activityItem.activity || 'Scheduled Study Activity'}
                         </h4>
                       </div>
 
                       {activityItem.details && (
                         <div>
-                          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[#78716c]">
                             Details:
                           </span>
-                          <p className="text-sm text-slate-600 mt-0.5 bg-slate-50/80 p-3 rounded-xl border border-slate-100">
+                          <p className="text-sm text-[#3f3c37] mt-0.5 bg-[#f4f0e8]/80 p-3 rounded-xl border border-[#111110]/10">
                             {activityItem.details}
                           </p>
                         </div>

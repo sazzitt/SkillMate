@@ -53,8 +53,8 @@ export const SettingsPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-2" />
+      <div className="min-h-[50vh] flex flex-col items-center justify-center text-[#78716c]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f3835] mb-2" />
         <p className="text-sm font-medium">Loading safety settings...</p>
       </div>
     );
@@ -63,51 +63,51 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-          <Settings className="w-7 h-7 text-indigo-600" />
+        <h1 className="text-2xl font-black text-[#111110] tracking-tight flex items-center gap-2.5">
+          <Settings className="w-7 h-7 text-[#0f3835]" />
           Safety & Settings
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-[#57534e] text-sm mt-1">
           Manage your blocked peers, trust preferences, and tracked safety tickets.
         </p>
       </div>
 
       {/* Blocked Users Section */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-4">
+      <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="flex items-center gap-2 border-b border-[#111110]/10 pb-4">
           <Ban className="w-5 h-5 text-rose-600" />
-          <h2 className="text-lg font-bold text-slate-900">
+          <h2 className="text-lg font-bold text-[#111110]">
             Blocked Students ({blockedUsers.length})
           </h2>
         </div>
 
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-[#57534e] leading-relaxed">
           Blocked students cannot discover your profile, view your posted requests, or initiate chats with you.
         </p>
 
         {blockedUsers.length === 0 ? (
-          <div className="py-6 text-center text-slate-400 text-xs">
+          <div className="py-6 text-center text-[#78716c] text-xs">
             You haven't blocked any users.
           </div>
         ) : (
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#111110]/10">
             {blockedUsers.map((b) => (
               <div
                 key={b.id}
                 className="py-3 flex items-center justify-between gap-4"
               >
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">
+                  <h4 className="text-sm font-bold text-[#111110]">
                     {b.blocked?.name || 'Blocked Student'}
                   </h4>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#78716c]">
                     Blocked on {new Date(b.createdAt).toLocaleDateString()}
                   </span>
                 </div>
 
                 <button
                   onClick={() => handleUnblock(b.blockedId)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition"
+                  className="px-3 py-1.5 rounded-lg border border-[#111110]/15 text-xs font-bold text-[#3f3c37] hover:bg-[#111110]/[0.04] transition"
                 >
                   Unblock
                 </button>
@@ -118,20 +118,20 @@ export const SettingsPage: React.FC = () => {
       </div>
 
       {/* Submitted Reports Section */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
-        <div className="flex items-center gap-2 border-b border-slate-100 pb-4">
-          <Shield className="w-5 h-5 text-indigo-600" />
-          <h2 className="text-lg font-bold text-slate-900">
+      <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="flex items-center gap-2 border-b border-[#111110]/10 pb-4">
+          <Shield className="w-5 h-5 text-[#0f3835]" />
+          <h2 className="text-lg font-bold text-[#111110]">
             Your Safety Reports ({reports.length})
           </h2>
         </div>
 
-        <p className="text-xs text-slate-500 leading-relaxed">
+        <p className="text-xs text-[#57534e] leading-relaxed">
           Reports filed by you are confidential and reviewed by campus moderators to ensure safety.
         </p>
 
         {reports.length === 0 ? (
-          <div className="py-6 text-center text-slate-400 text-xs">
+          <div className="py-6 text-center text-[#78716c] text-xs">
             You have not filed any safety reports.
           </div>
         ) : (
@@ -139,10 +139,10 @@ export const SettingsPage: React.FC = () => {
             {reports.map((report) => (
               <div
                 key={report.id}
-                className="p-4 rounded-xl border border-slate-100 bg-slate-50/50 space-y-2"
+                className="p-4 rounded-xl border border-[#111110]/10 bg-[#f4f0e8]/60 space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold uppercase text-slate-700 bg-slate-200 px-2 py-0.5 rounded">
+                  <span className="text-xs font-bold uppercase text-[#3f3c37] bg-[#dfd6c5] px-2 py-0.5 rounded">
                     {report.category.replace('_', ' ')}
                   </span>
                   <span
@@ -158,8 +158,8 @@ export const SettingsPage: React.FC = () => {
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-700">{report.description}</p>
-                <div className="text-[10px] text-slate-400">
+                <p className="text-xs text-[#3f3c37]">{report.description}</p>
+                <div className="text-[10px] text-[#78716c]">
                   Filed on {new Date(report.createdAt).toLocaleDateString()}
                 </div>
               </div>
