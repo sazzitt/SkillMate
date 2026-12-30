@@ -187,13 +187,13 @@ export const ChatPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-[calc(100vh-8.5rem)] flex flex-col md:flex-row">
+    <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 shadow-sm overflow-hidden h-[calc(100vh-8.5rem)] flex flex-col md:flex-row">
       {/* Threads Sidebar */}
-      <div className="w-full md:w-80 border-r border-slate-200 flex flex-col shrink-0 bg-slate-50/50">
-        <div className="p-4 border-b border-slate-200 bg-white">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center justify-between">
+      <div className="w-full md:w-80 border-r border-[#111110]/15 flex flex-col shrink-0 bg-[#f4f0e8]/60">
+        <div className="p-4 border-b border-[#111110]/15 bg-[#fbfaf6]">
+          <h2 className="text-lg font-bold text-[#111110] flex items-center justify-between">
             <span className="flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-indigo-600" />
+              <MessageSquare className="w-5 h-5 text-[#0f3835]" />
               Messages
             </span>
             <span
@@ -205,17 +205,17 @@ export const ChatPage: React.FC = () => {
           </h2>
         </div>
 
-        <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+        <div className="flex-1 overflow-y-auto divide-y divide-[#111110]/10">
           {loadingThreads ? (
-            <div className="p-8 text-center text-slate-400">
-              <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-indigo-600" />
+            <div className="p-8 text-center text-[#78716c]">
+              <Loader2 className="w-6 h-6 animate-spin mx-auto mb-2 text-[#0f3835]" />
               <p className="text-xs">Loading conversations...</p>
             </div>
           ) : threads.length === 0 ? (
-            <div className="p-8 text-center text-slate-400">
+            <div className="p-8 text-center text-[#78716c]">
               <MessageSquare className="w-8 h-8 mx-auto mb-2 opacity-30" />
               <p className="text-xs">No active chat threads yet.</p>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] text-[#78716c] mt-1">
                 Chat unlocks when you submit or accept an offer on a request.
               </p>
             </div>
@@ -232,19 +232,19 @@ export const ChatPage: React.FC = () => {
                     setSearchParams({ threadId: thread.id });
                   }}
                   className={`w-full p-3.5 text-left flex items-start gap-3 transition ${
-                    isActive ? 'bg-indigo-50/80 border-l-4 border-indigo-600' : 'hover:bg-slate-100/70'
+                    isActive ? 'bg-[#0f3835]/[0.08] border-l-4 border-[#111110]' : 'hover:bg-[#eae2d3]/70'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#dfd6c5] text-[#3f3c37] flex items-center justify-center font-bold text-sm shrink-0">
                     {other.name?.charAt(0) || <User className="w-4 h-4" />}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-0.5">
-                      <span className="text-sm font-bold text-slate-900 truncate">
+                      <span className="text-sm font-bold text-[#111110] truncate">
                         {other.name}
                       </span>
                       {thread.lastMessage && (
-                        <span className="text-[10px] text-slate-400 shrink-0 ml-1">
+                        <span className="text-[10px] text-[#78716c] shrink-0 ml-1">
                           {new Date(thread.lastMessage.createdAt).toLocaleTimeString([], {
                             hour: '2-digit',
                             minute: '2-digit',
@@ -252,7 +252,7 @@ export const ChatPage: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 truncate">
+                    <p className="text-xs text-[#57534e] truncate">
                       {thread.lastMessage?.content || 'Started a conversation'}
                     </p>
                   </div>
@@ -264,20 +264,20 @@ export const ChatPage: React.FC = () => {
       </div>
 
       {/* Main Conversation Window */}
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col bg-[#fbfaf6]">
         {activeThread ? (
           <>
             {/* Conversation Header */}
-            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-white">
+            <div className="p-4 border-b border-[#111110]/15 flex items-center justify-between bg-[#fbfaf6]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm">
+                <div className="w-9 h-9 rounded-full bg-[#0f3835]/10 text-[#0f3835] flex items-center justify-center font-bold text-sm">
                   {getOtherParticipant(activeThread).name?.charAt(0) || 'U'}
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h3 className="text-sm font-bold text-[#111110]">
                     {getOtherParticipant(activeThread).name}
                   </h3>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-[11px] text-[#78716c]">
                     Cross-Campus Peer Conversation
                   </div>
                 </div>
@@ -285,16 +285,16 @@ export const ChatPage: React.FC = () => {
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 bg-slate-50/30">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 bg-[#f4f0e8]/30">
               {loadingMessages ? (
-                <div className="h-full flex items-center justify-center text-slate-400">
-                  <Loader2 className="w-6 h-6 animate-spin text-indigo-600 mb-1" />
+                <div className="h-full flex items-center justify-center text-[#78716c]">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#0f3835] mb-1" />
                 </div>
               ) : messages.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-slate-400">
-                  <Sparkles className="w-8 h-8 text-indigo-400 mb-2" />
-                  <p className="text-sm font-medium text-slate-700">Start the conversation</p>
-                  <p className="text-xs text-slate-400 max-w-xs text-center mt-1">
+                <div className="h-full flex flex-col items-center justify-center text-[#78716c]">
+                  <Sparkles className="w-8 h-8 text-[#0f3835]/70 mb-2" />
+                  <p className="text-sm font-medium text-[#3f3c37]">Start the conversation</p>
+                  <p className="text-xs text-[#78716c] max-w-xs text-center mt-1">
                     Coordinate meeting times, review deliverables, or exchange questions.
                   </p>
                 </div>
@@ -310,13 +310,13 @@ export const ChatPage: React.FC = () => {
                       <div
                         className={`max-w-md px-4 py-2.5 rounded-2xl text-sm leading-relaxed shadow-sm ${
                           isMine
-                            ? 'bg-indigo-600 text-white rounded-br-none'
-                            : 'bg-white border border-slate-200 text-slate-800 rounded-bl-none'
+                            ? 'bg-[#111110] text-white rounded-br-none'
+                            : 'bg-[#fbfaf6] border border-[#111110]/15 text-[#1d1c19] rounded-bl-none'
                         }`}
                       >
                         {msg.content}
                       </div>
-                      <div className="flex items-center gap-1 mt-1 text-[10px] text-slate-400 px-1">
+                      <div className="flex items-center gap-1 mt-1 text-[10px] text-[#78716c] px-1">
                         <span>
                           {new Date(msg.createdAt).toLocaleTimeString([], {
                             hour: '2-digit',
@@ -326,9 +326,9 @@ export const ChatPage: React.FC = () => {
                         {isMine && (
                           <span>
                             {msg.isRead ? (
-                              <CheckCheck className="w-3 h-3 text-indigo-500" />
+                              <CheckCheck className="w-3 h-3 text-[#0f3835]" />
                             ) : (
-                              <Check className="w-3 h-3 text-slate-400" />
+                              <Check className="w-3 h-3 text-[#78716c]" />
                             )}
                           </span>
                         )}
@@ -343,29 +343,29 @@ export const ChatPage: React.FC = () => {
             {/* Input Bar */}
             <form
               onSubmit={handleSendMessage}
-              className="p-3 border-t border-slate-200 bg-white flex items-center gap-2"
+              className="p-3 border-t border-[#111110]/15 bg-[#fbfaf6] flex items-center gap-2"
             >
               <input
                 type="text"
                 placeholder="Type your message..."
                 value={newMessageText}
                 onChange={(e) => setNewMessageText(e.target.value)}
-                className="flex-1 py-2.5 px-4 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                className="flex-1 py-2.5 px-4 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6]"
               />
               <button
                 type="submit"
                 disabled={!newMessageText.trim() || sending}
-                className="p-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-sm transition disabled:opacity-50"
+                className="p-2.5 bg-[#111110] hover:bg-[#0f3835] text-white rounded-xl shadow-sm transition disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
               </button>
             </form>
           </>
         ) : (
-          <div className="h-full flex flex-col items-center justify-center text-slate-400 p-8">
+          <div className="h-full flex flex-col items-center justify-center text-[#78716c] p-8">
             <MessageSquare className="w-12 h-12 text-slate-300 mb-3" />
-            <p className="text-base font-bold text-slate-700">Select a conversation</p>
-            <p className="text-xs text-slate-400 mt-1 text-center max-w-sm">
+            <p className="text-base font-bold text-[#3f3c37]">Select a conversation</p>
+            <p className="text-xs text-[#78716c] mt-1 text-center max-w-sm">
               Communicate in real-time with peer helpers, study partners, and task collaborators.
             </p>
           </div>

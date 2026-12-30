@@ -41,30 +41,30 @@ export const OffersPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-          <Handshake className="w-7 h-7 text-indigo-600" />
+        <h1 className="text-2xl font-black text-[#111110] tracking-tight flex items-center gap-2.5">
+          <Handshake className="w-7 h-7 text-[#0f3835]" />
           My Proposals & Offers
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-[#57534e] text-sm mt-1">
           Track offers you have sent to peers across campuses.
         </p>
       </div>
 
       {loading ? (
-        <div className="min-h-[40vh] flex flex-col items-center justify-center text-slate-400">
-          <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-2" />
+        <div className="min-h-[40vh] flex flex-col items-center justify-center text-[#78716c]">
+          <Loader2 className="w-8 h-8 animate-spin text-[#0f3835] mb-2" />
           <p className="text-sm font-medium">Loading your offers...</p>
         </div>
       ) : offers.length === 0 ? (
-        <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+        <div className="bg-[#fbfaf6] rounded-2xl p-12 text-center border border-[#111110]/15">
           <Handshake className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-slate-800">No active offers sent</h3>
-          <p className="text-slate-500 text-sm mt-1">
+          <h3 className="text-lg font-bold text-[#1d1c19]">No active offers sent</h3>
+          <p className="text-[#57534e] text-sm mt-1">
             Browse open requests nearby to offer tutoring, technical skills, or study collaboration.
           </p>
           <Link
             to="/discover/requests"
-            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-sm hover:bg-indigo-700 transition"
+            className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#111110] text-white font-bold text-xs shadow-sm hover:bg-[#0f3835] transition"
           >
             <span>Explore Requests</span>
             <ArrowRight className="w-4 h-4" />
@@ -79,16 +79,16 @@ export const OffersPage: React.FC = () => {
             return (
               <div
                 key={offer.id}
-                className={`bg-white rounded-2xl border p-5 shadow-sm space-y-4 transition ${
-                  isAccepted ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200 hover:border-indigo-200'
+                className={`bg-[#fbfaf6] rounded-2xl border p-5 shadow-sm space-y-4 transition ${
+                  isAccepted ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-[#111110]/15 hover:border-[#0f3835]/30'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-base font-bold text-slate-900 line-clamp-1">
+                    <h3 className="text-base font-bold text-[#111110] line-clamp-1">
                       {offer.request?.title || 'Collaboration Request'}
                     </h3>
-                    <div className="text-xs text-slate-500 mt-0.5">
+                    <div className="text-xs text-[#57534e] mt-0.5">
                       {isAccepted ? 'Accepted collaboration' : `Sent ${new Date(offer.createdAt).toLocaleDateString()}`}
                     </div>
                   </div>
@@ -110,25 +110,25 @@ export const OffersPage: React.FC = () => {
                 )}
 
                 {requester && (
-                  <div className="flex items-center gap-2.5 text-xs text-slate-600 bg-slate-50/60 p-2.5 rounded-xl border border-slate-100">
-                    <div className="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[11px] flex items-center justify-center">
+                  <div className="flex items-center gap-2.5 text-xs text-[#3f3c37] bg-[#f4f0e8]/60 p-2.5 rounded-xl border border-[#111110]/10">
+                    <div className="w-6 h-6 rounded-full bg-[#0f3835]/10 text-[#0f3835] font-bold text-[11px] flex items-center justify-center">
                       {requester.name?.charAt(0) || 'S'}
                     </div>
                     <div>
-                      <span className="font-bold text-slate-800">{requester.name}</span>
+                      <span className="font-bold text-[#1d1c19]">{requester.name}</span>
                       {requester.college?.name && (
-                        <span className="text-slate-400"> • {requester.college.name}</span>
+                        <span className="text-[#78716c]"> • {requester.college.name}</span>
                       )}
                     </div>
                   </div>
                 )}
 
-                <div className="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100 italic">
+                <div className="text-xs text-[#3f3c37] bg-[#f4f0e8] p-3 rounded-xl border border-[#111110]/10 italic">
                   "{offer.message}"
                 </div>
 
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
-                  <div className="font-semibold text-slate-700">
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-[#111110]/10">
+                  <div className="font-semibold text-[#3f3c37]">
                     {offer.proposedPrice && `Offered Rate: ₹${offer.proposedPrice}`}
                     {offer.proposedSkill && `Skill: ${offer.proposedSkill.name}`}
                     {!offer.proposedPrice && !offer.proposedSkill && offer.request?.budget && `Budget: ₹${offer.request.budget}`}
@@ -138,7 +138,7 @@ export const OffersPage: React.FC = () => {
                     {offer.status === 'PENDING' && (
                       <button
                         onClick={() => handleWithdraw(offer.id)}
-                        className="text-xs font-bold text-slate-500 hover:text-rose-600 underline"
+                        className="text-xs font-bold text-[#57534e] hover:text-rose-600 underline"
                       >
                         Withdraw
                       </button>
@@ -154,7 +154,7 @@ export const OffersPage: React.FC = () => {
                     {offer.requestId && (
                       <Link
                         to={`/requests/${offer.requestId}`}
-                        className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs hover:bg-indigo-100 transition"
+                        className="px-3 py-1.5 rounded-lg bg-[#0f3835]/[0.07] text-[#0f3835] font-bold text-xs hover:bg-[#0f3835]/15 transition"
                       >
                         View Request
                       </Link>
