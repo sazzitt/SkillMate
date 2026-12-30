@@ -34,8 +34,8 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
       score: scoreBreakdown.semanticScore,
       percentage: Math.round(scoreBreakdown.semanticScore * 100),
       icon: Sparkles,
-      color: 'text-indigo-600 bg-indigo-50 border-indigo-200',
-      barColor: 'bg-indigo-600',
+      color: 'text-[#0f3835] bg-[#0f3835]/[0.07] border-[#0f3835]/20',
+      barColor: 'bg-[#111110]',
       description: 'How accurately your prompt aligns conceptually with their skills and background.',
     },
     {
@@ -81,8 +81,8 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
       score: scoreBreakdown.profileScore,
       percentage: Math.round(scoreBreakdown.profileScore * 100),
       icon: UserCheck,
-      color: 'text-violet-600 bg-violet-50 border-violet-200',
-      barColor: 'bg-violet-600',
+      color: 'text-[#0f3835] bg-[#eae2d3]/70 border-[#111110]/15',
+      barColor: 'bg-[#111110]',
       description: 'Quality and depth of student bio, college info, and declared skills.',
     },
     {
@@ -100,24 +100,24 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
     <Modal isOpen={isOpen} onClose={onClose} title="Why This Match?" maxWidth="lg">
       <div className="space-y-6">
         {/* Top Summary Banner */}
-        <div className="p-4 bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-2xl flex items-center justify-between gap-4">
+        <div className="p-4 bg-gradient-to-r from-[#eae2d3] to-[#f4f0e8] border border-[#0f3835]/15 rounded-2xl flex items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-indigo-700">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#0f3835]">
               Overall Hybrid Score
             </div>
-            <h4 className="text-lg font-black text-slate-900 mt-0.5">
+            <h4 className="text-lg font-black text-[#111110] mt-0.5">
               {candidate.name}
             </h4>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#57534e]">
               {candidate.collegeName || 'Verified Peer'} • {candidate.approximateArea || 'Mumbai'}
             </p>
           </div>
           <div className="text-right">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-black text-lg shadow-sm">
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#111110] text-white font-black text-lg shadow-sm">
               <Sparkles className="w-4 h-4" />
               <span>{Math.round(finalScore)}%</span>
             </div>
-            <div className="text-[11px] font-semibold text-slate-500 mt-1">
+            <div className="text-[11px] font-semibold text-[#57534e] mt-1">
               Match Confidence
             </div>
           </div>
@@ -126,14 +126,14 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
         {/* Human-readable Highlights */}
         {matchReasons && matchReasons.length > 0 && (
           <div className="space-y-2">
-            <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <h5 className="text-xs font-bold uppercase tracking-wider text-[#78716c]">
               Key Highlights
             </h5>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {matchReasons.map((reason, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-medium text-slate-700"
+                  className="flex items-center gap-2 p-2.5 rounded-xl bg-[#f4f0e8] border border-[#111110]/10 text-xs font-medium text-[#3f3c37]"
                 >
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="truncate">{reason}</span>
@@ -146,10 +146,10 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
         {/* 7-Factor Transparent Breakdown */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <h5 className="text-xs font-bold uppercase tracking-wider text-[#78716c]">
               Detailed Score Breakdown
             </h5>
-            <span className="text-[11px] text-slate-400">Weighted Multi-Factor Model</span>
+            <span className="text-[11px] text-[#78716c]">Weighted Multi-Factor Model</span>
           </div>
 
           <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
@@ -158,27 +158,27 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
               return (
                 <div
                   key={i}
-                  className="p-3 rounded-xl border border-slate-100 bg-white hover:border-slate-200 transition"
+                  className="p-3 rounded-xl border border-[#111110]/10 bg-[#fbfaf6] hover:border-[#111110]/20 transition"
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2">
                       <div className={`w-6 h-6 rounded-lg border flex items-center justify-center ${f.color}`}>
                         <Icon className="w-3.5 h-3.5" />
                       </div>
-                      <span className="text-xs font-bold text-slate-800">{f.label}</span>
+                      <span className="text-xs font-bold text-[#1d1c19]">{f.label}</span>
                     </div>
-                    <span className="text-xs font-black text-slate-900">{f.percentage}%</span>
+                    <span className="text-xs font-black text-[#111110]">{f.percentage}%</span>
                   </div>
 
                   {/* Progress bar */}
-                  <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden mb-1">
+                  <div className="w-full bg-[#eae2d3] rounded-full h-1.5 overflow-hidden mb-1">
                     <div
                       className={`h-1.5 rounded-full transition-all duration-500 ${f.barColor}`}
                       style={{ width: `${Math.min(100, Math.max(0, f.percentage))}%` }}
                     />
                   </div>
 
-                  <p className="text-[11px] text-slate-500 leading-tight">
+                  <p className="text-[11px] text-[#57534e] leading-tight">
                     {f.description}
                   </p>
                 </div>
@@ -188,8 +188,8 @@ export const WhyThisMatchModal: React.FC<WhyThisMatchModalProps> = ({
         </div>
 
         {/* Privacy Assurance */}
-        <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500 flex items-start gap-2">
-          <HelpCircle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+        <div className="p-3 bg-[#f4f0e8] rounded-xl border border-[#111110]/15 text-[11px] text-[#57534e] flex items-start gap-2">
+          <HelpCircle className="w-4 h-4 text-[#78716c] shrink-0 mt-0.5" />
           <span>
             SkillMate calculates match rank using transparent requirements and privacy guarantees. Private contact details, phone numbers, and exact coordinates are never shared.
           </span>
