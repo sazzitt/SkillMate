@@ -5,22 +5,23 @@ import { useAuth } from '../context/AuthContext';
 import { GuideBot } from '../components/GuideBot';
 import { Reveal } from '../components/landing/Reveal';
 import { DemoTourModal } from '../components/landing/DemoTourModal';
+import { LazyVideo } from '../components/landing/LazyVideo';
 
 const HERO_REELS = [
   {
     id: 'mumbai',
     src: '/videos/mumbai-dusk-2k.mp4',
-    poster: '/images/mumbai-twilight.jpg',
+    poster: '/images/mumbai-dusk-poster.jpg',
   },
   {
     id: 'project',
     src: '/videos/students-project-2k.mp4',
-    poster: '/images/students-cafe-wide.jpg',
+    poster: '/images/students-project-poster.jpg',
   },
   {
     id: 'studio',
     src: '/videos/coding-studio-1080.mp4',
-    poster: '/images/pair-coding.jpg',
+    poster: '/images/coding-studio-poster.jpg',
   },
 ];
 
@@ -130,6 +131,7 @@ export const LandingPage: React.FC = () => {
     typeof window !== 'undefined' ? window.innerHeight : 900,
   );
   const [introDone, setIntroDone] = useState(false);
+  const [secondaryReelsReady, setSecondaryReelsReady] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [tourOpen, setTourOpen] = useState(false);
   const [prompt, setPrompt] = useState('');
@@ -139,6 +141,12 @@ export const LandingPage: React.FC = () => {
   // Release intro color override once brand wordmark docks in navbar
   useEffect(() => {
     const t = window.setTimeout(() => setIntroDone(true), 1950);
+    return () => window.clearTimeout(t);
+  }, []);
+
+  // Defer secondary hero video downloads until after initial hero clip paints smoothly
+  useEffect(() => {
+    const t = window.setTimeout(() => setSecondaryReelsReady(true), 2500);
     return () => window.clearTimeout(t);
   }, []);
 
@@ -188,17 +196,21 @@ export const LandingPage: React.FC = () => {
     return () => window.clearInterval(timer);
   }, []);
 
-  // Keep active hero video playing cleanly
+  const heroInView = scrollY < viewportH;
+
+  // Keep only the active hero video decoding, and pause all hero clips when scrolled off-screen
   useEffect(() => {
     videoRefs.current.forEach((vid, idx) => {
       if (!vid) return;
-      if (idx === activeReel) {
+      if (heroInView && idx === activeReel) {
         vid.play().catch(() => {
           /* ignore autoplay rejection */
         });
+      } else {
+        vid.pause();
       }
     });
-  }, [activeReel]);
+  }, [activeReel, heroInView, secondaryReelsReady]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -411,22 +423,25 @@ export const LandingPage: React.FC = () => {
           }}
         >
           <div className="sm-curtain absolute inset-0 overflow-hidden bg-[#171715]">
-            {HERO_REELS.map((reel, idx) => (
-              <video
-                key={reel.id}
-                ref={(el) => { videoRefs.current[idx] = el; }}
-                src={reel.src}
-                poster={reel.poster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload={idx === 0 ? 'auto' : 'metadata'}
-                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-                  idx === activeReel ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
-            ))}
+            {HERO_REELS.map((reel, idx) => {
+              const shouldAttachSrc = idx === 0 || secondaryReelsReady || idx === activeReel;
+              return (
+                <video
+                  key={reel.id}
+                  ref={(el) => { videoRefs.current[idx] = el; }}
+                  src={shouldAttachSrc ? reel.src : undefined}
+                  poster={reel.poster}
+                  autoPlay={idx === 0}
+                  muted
+                  loop
+                  playsInline
+                  preload={idx === 0 ? 'auto' : 'none'}
+                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
+                    idx === activeReel ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              );
+            })}
 
             {/* Balanced film scrim for effortless white text readability */}
             <div
@@ -545,15 +560,10 @@ export const LandingPage: React.FC = () => {
             <Reveal className="lg:col-span-7">
               <figure className="group h-full flex flex-col gap-4">
                 <div className="relative aspect-[16/10] lg:aspect-auto lg:h-[420px] rounded-lg overflow-hidden bg-[#171715]">
-                  <video
+                  <LazyVideo
                     src="/videos/students-project-2k.mp4"
-                    poster="/images/students-cafe-wide.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    poster="/images/students-project-poster.jpg"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <figcaption className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-t border-[#111110]/15 pt-4">
@@ -575,15 +585,10 @@ export const LandingPage: React.FC = () => {
             <Reveal delayMs={100} className="lg:col-span-5">
               <figure className="group h-full flex flex-col gap-4">
                 <div className="relative aspect-[16/10] lg:aspect-auto lg:h-[420px] rounded-lg overflow-hidden bg-[#171715]">
-                  <video
+                  <LazyVideo
                     src="/videos/coding-studio-1080.mp4"
-                    poster="/images/pair-coding.jpg"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    poster="/images/coding-studio-poster.jpg"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <figcaption className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-t border-[#111110]/15 pt-4">
@@ -876,15 +881,10 @@ export const LandingPage: React.FC = () => {
         <div className="max-w-[1440px] mx-auto">
           <Reveal>
             <div className="relative rounded-2xl overflow-hidden min-h-[440px] sm:min-h-[500px] flex items-center justify-center text-center px-6">
-              <video
+              <LazyVideo
                 src="/videos/mumbai-dusk-2k.mp4"
-                poster="/images/mumbai-sunset.jpg"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                className="absolute inset-0 w-full h-full object-cover"
+                poster="/images/mumbai-dusk-poster.jpg"
+                className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-[#0c0c0b]/60" />
 

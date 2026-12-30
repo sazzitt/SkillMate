@@ -54,7 +54,7 @@ export const LoginPage: React.FC = () => {
       <aside className="relative hidden lg:flex lg:w-[52%] xl:w-[54%] min-h-screen flex-col justify-between overflow-hidden bg-[#151513] text-white p-10 xl:p-12">
         <video
           src="/videos/mumbai-dusk-2k.mp4"
-          poster="/images/mumbai-twilight.jpg"
+          poster="/images/mumbai-dusk-poster.jpg"
           autoPlay
           muted
           loop

@@ -164,7 +164,7 @@ export const RegisterPage: React.FC = () => {
       <aside className="relative hidden lg:flex lg:w-[46%] xl:w-[48%] lg:sticky lg:top-0 lg:h-screen flex-col justify-between overflow-hidden bg-[#151513] text-white p-10 xl:p-12 shrink-0">
         <video
           src="/videos/students-project-2k.mp4"
-          poster="/images/students-cafe-wide.jpg"
+          poster="/images/students-project-poster.jpg"
           autoPlay
           muted
           loop
