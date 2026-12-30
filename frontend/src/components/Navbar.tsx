@@ -1,8 +1,8 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { VerifiedBadge } from './Badges';
-import { Sparkles, LogOut, User as UserIcon, PlusCircle, ShieldCheck } from 'lucide-react';
+import { LogOut, User as UserIcon, Plus, ShieldCheck } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const { user, logout, isVerified } = useAuth();
@@ -14,97 +14,122 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center gap-6">
-            <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-200">
-                <Sparkles className="w-5 h-5" />
+    <header className="bg-[#f4f0e8]/95 backdrop-blur-md border-b border-[#111110]/10 sticky top-0 z-30">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-10">
+        <div className="flex justify-between items-center h-[68px] gap-4">
+          <div className="flex items-center gap-6 lg:gap-8 min-w-0">
+            <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2.5 shrink-0 group">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 28 28"
+                fill="none"
+                className="text-[#111110] transition-transform duration-500 group-hover:rotate-45 shrink-0"
+                aria-hidden="true"
+              >
+                <path d="M14 2L16.4 11.6L26 14L16.4 16.4L14 26L11.6 16.4L2 14L11.6 11.6L14 2Z" stroke="currentColor" strokeWidth="1.4" />
+                <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+              </svg>
+              <div className="flex flex-col leading-none">
+                <span className="text-[8px] uppercase tracking-[0.26em] text-[#57534e] mb-0.5 hidden sm:block">
+                  Mumbai · MMR
+                </span>
+                <span className="text-[15px] sm:text-[17px] font-semibold tracking-[0.16em] uppercase text-[#111110]">
+                  SkillMate
+                </span>
               </div>
-              <span className="text-xl font-black tracking-tight text-slate-900">
-                Skill<span className="text-indigo-600">Mate</span>
-              </span>
             </Link>
 
             {user && (
-              <div className="hidden md:flex items-center gap-1">
-                <Link
+              <nav className="hidden md:flex items-center gap-6 text-[13px] font-medium">
+                <NavLink
                   to="/discover/requests"
-                  className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 rounded-lg transition"
+                  className={({ isActive }) =>
+                    `transition ${isActive ? 'text-[#111110] underline underline-offset-8' : 'text-[#57534e] hover:text-[#111110]'}`
+                  }
                 >
-                  Explore Requests
-                </Link>
-                <Link
+                  Explore
+                </NavLink>
+                <NavLink
                   to="/discover/students"
-                  className="px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-slate-50 rounded-lg transition"
+                  className={({ isActive }) =>
+                    `transition ${isActive ? 'text-[#111110] underline underline-offset-8' : 'text-[#57534e] hover:text-[#111110]'}`
+                  }
                 >
-                  Find Students
-                </Link>
-                <Link
-                  to="/ai-match"
-                  className="px-3 py-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition flex items-center gap-1.5"
+                  Students
+                </NavLink>
+                <NavLink
+                  to="/match"
+                  className={({ isActive }) =>
+                    `px-3 py-1 rounded-full text-xs font-medium border transition ${
+                      isActive
+                        ? 'bg-[#0f3835] text-[#f4f0e8] border-[#0f3835]'
+                        : 'border-[#0f3835]/30 text-[#0f3835] hover:bg-[#0f3835] hover:text-[#f4f0e8]'
+                    }`
+                  }
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>AI Match</span>
-                </Link>
-              </div>
+                  AI Match
+                </NavLink>
+              </nav>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             {user ? (
               <>
                 <Link
                   to="/requests/new"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-700 shadow-sm transition"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111110] hover:bg-[#0f3835] text-[#f0ebe1] font-medium text-xs transition"
                 >
-                  <PlusCircle className="w-3.5 h-3.5" />
+                  <Plus className="w-3.5 h-3.5" />
                   <span>Post Request</span>
                 </Link>
 
-                <div className="h-6 w-px bg-slate-200 mx-1 hidden sm:block" />
+                <div className="h-5 w-px bg-[#111110]/15 mx-0.5 hidden sm:block" />
 
-                <div className="flex items-center gap-2">
-                  <Link
-                    to="/profile"
-                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 transition"
-                    title="Your Profile"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-sm">
-                      {user.name ? user.name.charAt(0).toUpperCase() : <UserIcon className="w-4 h-4" />}
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2.5 p-1 pr-2 rounded-full hover:bg-[#111110]/[0.05] transition"
+                  title="Your Profile"
+                >
+                  <div className="w-8 h-8 rounded-full bg-[#111110] text-[#f0ebe1] flex items-center justify-center font-semibold text-xs shrink-0">
+                    {user.name ? user.name.charAt(0).toUpperCase() : <UserIcon className="w-4 h-4" />}
+                  </div>
+                  <div className="hidden lg:block text-left">
+                    <div className="text-xs font-semibold text-[#111110] leading-tight flex items-center gap-1.5">
+                      <span className="truncate max-w-[120px]">{user.name}</span>
+                      <VerifiedBadge
+                        status={user.verification?.status || (isVerified ? 'VERIFIED' : user.verificationStatus || 'UNVERIFIED')}
+                        showText={false}
+                      />
                     </div>
-                    <div className="hidden lg:block text-left">
-                      <div className="text-xs font-bold text-slate-900 leading-tight flex items-center gap-1.5">
-                        {user.name}
-                        <VerifiedBadge status={user.verification?.status || (isVerified ? 'VERIFIED' : user.verificationStatus || 'UNVERIFIED')} showText={false} />
-                      </div>
-                      <div className="text-[11px] text-slate-500 truncate max-w-[120px]">
-                        {user.email}
-                      </div>
+                    <div className="text-[11px] text-[#57534e] truncate max-w-[130px]">
+                      {user.email}
                     </div>
-                  </Link>
+                  </div>
+                </Link>
 
-                  <button
-                    onClick={handleLogout}
-                    className="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition"
-                    title="Sign Out"
-                  >
-                    <LogOut className="w-4 h-4" />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="p-2 text-[#57534e] hover:text-[#111110] rounded-full hover:bg-[#111110]/[0.06] transition"
+                  title="Sign Out"
+                  aria-label="Sign out"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
               </>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 transition"
+                  className="px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[#3f3c37] hover:text-[#111110] transition"
                 >
-                  Log In
+                  Log in
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 text-sm font-semibold bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-sm transition"
+                  className="px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-medium bg-[#111110] text-[#f0ebe1] rounded-full hover:bg-[#2a2926] transition whitespace-nowrap"
                 >
                   Join SkillMate
                 </Link>
@@ -115,21 +140,23 @@ export const Navbar: React.FC = () => {
       </div>
 
       {user && !isVerified && (
-        <div className="bg-amber-50 border-t border-amber-200 px-4 py-2.5">
-          <div className="max-w-7xl mx-auto flex items-center justify-between text-xs sm:text-sm text-amber-900">
+        <div className="bg-[#eae2d3] border-t border-[#111110]/10 px-4 sm:px-8 lg:px-10 py-2.5">
+          <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-[13px] text-[#2b2620]">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#0f3835] shrink-0" />
               <span>
                 {user.verification?.status === 'PENDING' || user.verificationStatus === 'PENDING'
                   ? 'Your student verification is currently under review.'
-                  : 'College verification unlocks full collaboration, requests, offers, and chat.'}
+                  : 'Verify your college identity to unlock requests, offers, and 1:1 chat.'}
               </span>
             </div>
             <Link
               to="/verification"
-              className="font-bold underline text-amber-950 hover:text-amber-800 ml-3 shrink-0"
+              className="font-semibold text-[#0f3835] border-b border-[#0f3835]/40 hover:border-[#0f3835] pb-0.5 shrink-0"
             >
-              {user.verification?.status === 'PENDING' || user.verificationStatus === 'PENDING' ? 'Check Status' : 'Verify Student ID →'}
+              {user.verification?.status === 'PENDING' || user.verificationStatus === 'PENDING'
+                ? 'Check status'
+                : 'Verify Student ID →'}
             </Link>
           </div>
         </div>

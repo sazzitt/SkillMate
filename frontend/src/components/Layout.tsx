@@ -1,7 +1,7 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from './Navbar';
-import { Sidebar } from './Sidebar';
+import { FloatingDock } from './FloatingDock';
 import { GuideBot } from './GuideBot';
 import { useAuth } from '../context/AuthContext';
 
@@ -9,15 +9,17 @@ export const Layout: React.FC = () => {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#f4f0e8] text-[#111110] flex flex-col font-whatsapp selection:bg-[#111110] selection:text-[#f0ebe1]">
       <Navbar />
-      <div className="flex-1 flex max-w-7xl w-full mx-auto">
-        {user && <Sidebar />}
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
-          <Outlet />
-        </main>
-      </div>
-      <GuideBot />
+      <main
+        className={`flex-1 min-w-0 max-w-[1360px] w-full mx-auto px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10 ${
+          user ? 'pb-32 sm:pb-28' : ''
+        }`}
+      >
+        <Outlet />
+      </main>
+      {user && <FloatingDock />}
+      <GuideBot liftOnMobile={Boolean(user)} />
     </div>
   );
 };
