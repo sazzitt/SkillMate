@@ -33,44 +33,62 @@ export const CollegeVerificationPage: React.FC = () => {
   const [collegeEmail, setCollegeEmail] = useState('');
   const [documentUrl, setDocumentUrl] = useState('');
   const [loadingColleges, setLoadingColleges] = useState(true);
+  const [collegesError, setCollegesError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [verification, setVerification] = useState<CollegeVerification | null>(null);
+
+  const loadCollegesWithRetry = React.useCallback(async () => {
+    setLoadingColleges(true);
+    setCollegesError('');
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const list = await collegesApi.list();
+        if (Array.isArray(list) && list.length > 0) {
+          setColleges(list);
+          setSelectedCollegeId((prev) => prev || list[0].id);
+          setCollegesError('');
+          setLoadingColleges(false);
+          return list;
+        }
+      } catch (err) {
+        console.error(`Failed to load colleges (attempt ${attempt}/3)`, err);
+      }
+      if (attempt < 3) {
+        await new Promise((res) => setTimeout(res, 1500 * attempt));
+      }
+    }
+    setCollegesError('Could not load the college directory. Server may be waking up.');
+    setLoadingColleges(false);
+    return [];
+  }, []);
 
   useEffect(() => {
     let mounted = true;
     const init = async () => {
       try {
         const [cList, myStatus] = await Promise.all([
-          collegesApi.list().catch(() => []),
+          loadCollegesWithRetry(),
           verificationApi.getMyStatus().catch(() => null),
         ]);
-        if (mounted) {
-          setColleges(cList || []);
-          if (myStatus) {
-            setVerification(myStatus);
-            if (myStatus.collegeId) setSelectedCollegeId(myStatus.collegeId);
-            if (myStatus.department) setDepartment(myStatus.department);
-            if (myStatus.yearOfStudy) setYearOfStudy(myStatus.yearOfStudy);
-            if (myStatus.enrollmentId) setEnrollmentId(myStatus.enrollmentId);
-            if (myStatus.collegeEmail) setCollegeEmail(myStatus.collegeEmail);
-            if (myStatus.idDocumentRef) setDocumentUrl(myStatus.idDocumentRef);
-          } else if (cList?.length > 0) {
-            setSelectedCollegeId(cList[0].id);
-          }
+        if (mounted && myStatus) {
+          setVerification(myStatus);
+          if (myStatus.collegeId) setSelectedCollegeId(myStatus.collegeId);
+          else if (cList?.length > 0) setSelectedCollegeId(cList[0].id);
+          if (myStatus.department) setDepartment(myStatus.department);
+          if (myStatus.yearOfStudy) setYearOfStudy(myStatus.yearOfStudy);
+          if (myStatus.enrollmentId) setEnrollmentId(myStatus.enrollmentId);
+          if (myStatus.collegeEmail) setCollegeEmail(myStatus.collegeEmail);
+          if (myStatus.idDocumentRef) setDocumentUrl(myStatus.idDocumentRef);
         }
       } catch (err) {
         console.error('Error fetching verification data', err);
-      } finally {
-        if (mounted) {
-          setLoadingColleges(false);
-        }
       }
     };
     init();
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [loadCollegesWithRetry]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -198,6 +216,8 @@ export const CollegeVerificationPage: React.FC = () => {
                 selectedCollegeId={selectedCollegeId}
                 onChange={(id) => setSelectedCollegeId(id)}
                 loading={loadingColleges}
+                loadError={collegesError}
+                onRetry={loadCollegesWithRetry}
                 placeholder="Search & select your College / University..."
               />
             </div>

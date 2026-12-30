@@ -28,29 +28,42 @@ export const RegisterPage: React.FC = () => {
   const [passwordError, setPasswordError] = useState('');
 
   const [loadingColleges, setLoadingColleges] = useState(true);
+  const [collegesError, setCollegesError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    let mounted = true;
-    const fetchColleges = async () => {
+  const loadColleges = React.useCallback(async () => {
+    setLoadingColleges(true);
+    setCollegesError('');
+    const maxAttempts = 3;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         const list = await collegesApi.list();
-        if (mounted) {
-          setColleges(list || []);
+        if (Array.isArray(list) && list.length > 0) {
+          setColleges(list);
+          setCollegesError('');
+          setLoadingColleges(false);
+          return;
+        }
+        setColleges(list || []);
+        if (attempt < maxAttempts) {
+          await new Promise((res) => setTimeout(res, 1500 * attempt));
+          continue;
         }
       } catch (err) {
-        console.error('Failed to load college directory', err);
-      } finally {
-        if (mounted) {
-          setLoadingColleges(false);
+        console.error(`Failed to load college directory (attempt ${attempt}/${maxAttempts})`, err);
+        if (attempt < maxAttempts) {
+          await new Promise((res) => setTimeout(res, 1500 * attempt));
+          continue;
         }
+        setCollegesError('Could not load the college directory. Server may be waking up.');
       }
-    };
-    fetchColleges();
-    return () => {
-      mounted = false;
-    };
+    }
+    setLoadingColleges(false);
   }, []);
+
+  useEffect(() => {
+    loadColleges();
+  }, [loadColleges]);
 
   const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
@@ -340,6 +353,8 @@ export const RegisterPage: React.FC = () => {
                 selectedCollegeId={selectedCollegeId}
                 onChange={(id) => setSelectedCollegeId(id)}
                 loading={loadingColleges}
+                loadError={collegesError}
+                onRetry={loadColleges}
                 placeholder="Search & select your College / University..."
               />
             </div>

@@ -11,6 +11,8 @@ interface SearchableCollegeSelectProps {
   error?: string;
   disabled?: boolean;
   variant?: 'default' | 'editorial';
+  loadError?: string;
+  onRetry?: () => void;
 }
 
 const COMMON_ACRONYMS: Record<string, string[]> = {
@@ -53,6 +55,8 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
   error,
   disabled = false,
   variant = 'default',
+  loadError,
+  onRetry,
 }) => {
   const isEditorial = variant === 'editorial';
   const [isOpen, setIsOpen] = useState(false);
@@ -132,8 +136,12 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
         role="button"
         tabIndex={disabled ? -1 : 0}
         onClick={() => {
-          if (!disabled && !loading) {
-            setIsOpen(!isOpen);
+          if (!disabled) {
+            const nextOpen = !isOpen;
+            setIsOpen(nextOpen);
+            if (nextOpen && colleges.length === 0 && !loading && onRetry) {
+              onRetry();
+            }
           }
         }}
         onKeyDown={(e) => {
@@ -366,6 +374,34 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
                   </div>
                 );
               })
+            ) : loading && colleges.length === 0 ? (
+              <div className="py-8 px-4 text-center space-y-2">
+                <Loader2 className="w-5 h-5 animate-spin mx-auto text-[#111110]" />
+                <p className="text-xs sm:text-sm font-medium text-[#3f3c37]">
+                  Loading Mumbai colleges directory...
+                </p>
+                <p className="text-[11px] text-[#78716c]">
+                  Waking up server if idle, please wait a moment.
+                </p>
+              </div>
+            ) : loadError && colleges.length === 0 ? (
+              <div className="py-7 px-4 text-center space-y-2.5">
+                <p className="text-xs sm:text-sm font-medium text-[#111110]">
+                  {loadError}
+                </p>
+                {onRetry && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onRetry();
+                    }}
+                    className="px-4 py-1.5 rounded-full bg-[#111110] text-[#f0ebe1] text-xs font-medium hover:bg-[#0f3835] transition"
+                  >
+                    Retry loading colleges
+                  </button>
+                )}
+              </div>
             ) : (
               <div className="py-8 px-4 text-center space-y-1.5">
                 <p className="text-xs sm:text-sm font-medium text-[#3f3c37]">
