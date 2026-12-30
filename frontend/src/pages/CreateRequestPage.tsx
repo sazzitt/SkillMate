@@ -106,17 +106,17 @@ export const CreateRequestPage: React.FC = () => {
 
   if (!isVerified) {
     return (
-      <div className="max-w-xl mx-auto my-12 bg-white rounded-2xl p-8 border border-amber-200 text-center shadow-sm">
+      <div className="max-w-xl mx-auto my-12 bg-[#fbfaf6] rounded-2xl p-8 border border-amber-200 text-center shadow-sm">
         <div className="w-14 h-14 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
           <ShieldAlert className="w-8 h-8" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900 mb-2">Student Verification Required</h2>
-        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+        <h2 className="text-xl font-bold text-[#111110] mb-2">Student Verification Required</h2>
+        <p className="text-[#3f3c37] text-sm mb-6 leading-relaxed">
           Student verification is required to create a request. Please verify your student status with your college to continue.
         </p>
         <Link
           to="/verification"
-          className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 shadow transition"
+          className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#111110] text-white font-semibold text-sm hover:bg-[#0f3835] shadow transition"
         >
           Complete Verification →
         </Link>
@@ -127,11 +127,11 @@ export const CreateRequestPage: React.FC = () => {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-          <PlusCircle className="w-7 h-7 text-indigo-600" />
+        <h1 className="text-2xl font-black text-[#111110] tracking-tight flex items-center gap-2.5">
+          <PlusCircle className="w-7 h-7 text-[#0f3835]" />
           Create Collaboration Request
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-[#57534e] text-sm mt-1">
           Post an open request for tutoring, freelance task, skill swap, or study group.
         </p>
       </div>
@@ -149,10 +149,10 @@ export const CreateRequestPage: React.FC = () => {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+      <form onSubmit={handleSubmit} className="bg-[#fbfaf6] rounded-2xl p-6 sm:p-8 border border-[#111110]/15 shadow-sm space-y-6">
         {/* Type Selection */}
         <div>
-          <label className="block text-xs font-bold uppercase text-slate-700 mb-2">
+          <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-2">
             Interaction Type
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -162,14 +162,14 @@ export const CreateRequestPage: React.FC = () => {
               className={`p-3.5 rounded-xl border text-left transition flex flex-col justify-between ${
                 type === 'PAID'
                   ? 'border-emerald-500 bg-emerald-50/60 ring-2 ring-emerald-500/20'
-                  : 'border-slate-200 hover:border-slate-300'
+                  : 'border-[#111110]/15 hover:border-[#111110]/30'
               }`}
             >
-              <div className="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
+              <div className="flex items-center gap-2 font-bold text-[#111110] text-sm mb-1">
                 <IndianRupee className="w-4 h-4 text-emerald-600" />
                 <span>Paid Help</span>
               </div>
-              <p className="text-slate-500 text-xs">Offer financial compensation for assistance</p>
+              <p className="text-[#57534e] text-xs">Offer financial compensation for assistance</p>
             </button>
 
             <button
@@ -177,15 +177,15 @@ export const CreateRequestPage: React.FC = () => {
               onClick={() => setType('SKILL_EXCHANGE')}
               className={`p-3.5 rounded-xl border text-left transition flex flex-col justify-between ${
                 type === 'SKILL_EXCHANGE'
-                  ? 'border-indigo-500 bg-indigo-50/60 ring-2 ring-indigo-500/20'
-                  : 'border-slate-200 hover:border-slate-300'
+                  ? 'border-[#111110] bg-[#0f3835]/[0.06] ring-2 ring-[#0f3835]/20'
+                  : 'border-[#111110]/15 hover:border-[#111110]/30'
               }`}
             >
-              <div className="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
-                <Repeat className="w-4 h-4 text-indigo-600" />
+              <div className="flex items-center gap-2 font-bold text-[#111110] text-sm mb-1">
+                <Repeat className="w-4 h-4 text-[#0f3835]" />
                 <span>Skill Swap</span>
               </div>
-              <p className="text-slate-500 text-xs">Exchange knowledge 1:1 without money</p>
+              <p className="text-[#57534e] text-xs">Exchange knowledge 1:1 without money</p>
             </button>
 
             <button
@@ -193,22 +193,22 @@ export const CreateRequestPage: React.FC = () => {
               onClick={() => setType('SOCIAL')}
               className={`p-3.5 rounded-xl border text-left transition flex flex-col justify-between ${
                 type === 'SOCIAL'
-                  ? 'border-purple-500 bg-purple-50/60 ring-2 ring-purple-500/20'
-                  : 'border-slate-200 hover:border-slate-300'
+                  ? 'border-purple-500 bg-[#eae2d3]/70/60 ring-2 ring-purple-500/20'
+                  : 'border-[#111110]/15 hover:border-[#111110]/30'
               }`}
             >
-              <div className="flex items-center gap-2 font-bold text-slate-900 text-sm mb-1">
-                <Sparkles className="w-4 h-4 text-purple-600" />
+              <div className="flex items-center gap-2 font-bold text-[#111110] text-sm mb-1">
+                <Sparkles className="w-4 h-4 text-[#0f3835]" />
                 <span>Study / Social</span>
               </div>
-              <p className="text-slate-500 text-xs">Form study groups, hackathons, or sports</p>
+              <p className="text-[#57534e] text-xs">Form study groups, hackathons, or sports</p>
             </button>
           </div>
         </div>
 
         {/* Title */}
         <div>
-          <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+          <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
             Request Title
           </label>
           <input
@@ -217,7 +217,7 @@ export const CreateRequestPage: React.FC = () => {
             placeholder="e.g. Need help debugging React Redux project or DSA trees"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+            className="w-full p-3 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
           />
         </div>
 
@@ -225,14 +225,14 @@ export const CreateRequestPage: React.FC = () => {
         {type === 'PAID' && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                 Skill / Subject Needed <span className="text-rose-500">*</span>
               </label>
               <select
                 value={skillId}
                 onChange={(e) => setSkillId(e.target.value)}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
               >
                 {availableSkills.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -240,15 +240,15 @@ export const CreateRequestPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 mt-1 block">Select the skill or subject you need assistance with</span>
+              <span className="text-[11px] text-[#78716c] mt-1 block">Select the skill or subject you need assistance with</span>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                 Budget (₹ INR) <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#78716c]">
                   <IndianRupee className="w-4 h-4" />
                 </div>
                 <input
@@ -257,10 +257,10 @@ export const CreateRequestPage: React.FC = () => {
                   step="50"
                   value={budget}
                   onChange={(e) => setBudget(Number(e.target.value))}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
                 />
               </div>
-              <span className="text-[11px] text-slate-400 mt-1 block">Fair peer compensation standard</span>
+              <span className="text-[11px] text-[#78716c] mt-1 block">Fair peer compensation standard</span>
             </div>
           </div>
         )}
@@ -268,14 +268,14 @@ export const CreateRequestPage: React.FC = () => {
         {type === 'SKILL_EXCHANGE' && (
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                 Skill You Can Teach / Offer <span className="text-rose-500">*</span>
               </label>
               <select
                 value={skillId}
                 onChange={(e) => setSkillId(e.target.value)}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
               >
                 {availableSkills.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -283,18 +283,18 @@ export const CreateRequestPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 mt-1 block">The skill you will provide or teach to your peer</span>
+              <span className="text-[11px] text-[#78716c] mt-1 block">The skill you will provide or teach to your peer</span>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+              <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                 Skill You Want to Learn / In Return <span className="text-rose-500">*</span>
               </label>
               <select
                 value={exchangeSkillId}
                 onChange={(e) => setExchangeSkillId(e.target.value)}
                 required
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
               >
                 {availableSkills.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -302,14 +302,14 @@ export const CreateRequestPage: React.FC = () => {
                   </option>
                 ))}
               </select>
-              <span className="text-[11px] text-slate-400 mt-1 block">The skill you expect in return from your peer</span>
+              <span className="text-[11px] text-[#78716c] mt-1 block">The skill you expect in return from your peer</span>
             </div>
           </div>
         )}
 
         {type === 'SOCIAL' && (
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Activity / Vibe
             </label>
             <input
@@ -317,7 +317,7 @@ export const CreateRequestPage: React.FC = () => {
               placeholder="e.g. Smart India Hackathon Teammates, GATE Exam Study Group"
               value={socialVibe}
               onChange={(e) => setSocialVibe(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
             />
           </div>
         )}
@@ -325,13 +325,13 @@ export const CreateRequestPage: React.FC = () => {
         {/* Category & Area */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
             >
               <option value="Academics & Coding">Academics & Coding</option>
               <option value="Design & Multimedia">Design & Multimedia</option>
@@ -343,11 +343,11 @@ export const CreateRequestPage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Approximate Area / Campus
             </label>
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#78716c]">
                 <MapPin className="w-4 h-4" />
               </div>
               <input
@@ -355,7 +355,7 @@ export const CreateRequestPage: React.FC = () => {
                 placeholder="e.g. Powai, Vidyavihar, Dadar"
                 value={approximateArea}
                 onChange={(e) => setApproximateArea(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+                className="w-full pl-9 pr-3 py-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
               />
             </div>
           </div>
@@ -363,7 +363,7 @@ export const CreateRequestPage: React.FC = () => {
 
         {/* Detailed Description */}
         <div>
-          <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+          <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
             Full Description
           </label>
           <textarea
@@ -372,7 +372,7 @@ export const CreateRequestPage: React.FC = () => {
             placeholder="Describe what you are aiming to accomplish, expected duration, and whether you prefer in-person on campus or online session..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+            className="w-full p-3 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:bg-[#fbfaf6] transition"
           />
         </div>
 
@@ -380,7 +380,7 @@ export const CreateRequestPage: React.FC = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 flex items-center justify-center gap-2 transition disabled:opacity-50"
+          className="w-full py-3 px-4 bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-sm rounded-xl shadow-md shadow-none flex items-center justify-center gap-2 transition disabled:opacity-50"
         >
           {loading ? (
             <>

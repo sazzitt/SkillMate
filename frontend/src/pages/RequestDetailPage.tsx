@@ -186,8 +186,8 @@ export const RequestDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[50vh] flex flex-col items-center justify-center text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 mb-2" />
+      <div className="min-h-[50vh] flex flex-col items-center justify-center text-[#78716c]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#0f3835] mb-2" />
         <p className="text-sm font-medium">Loading request details...</p>
       </div>
     );
@@ -195,11 +195,11 @@ export const RequestDetailPage: React.FC = () => {
 
   if (!request) {
     return (
-      <div className="bg-white rounded-2xl p-12 text-center border border-slate-200">
+      <div className="bg-[#fbfaf6] rounded-2xl p-12 text-center border border-[#111110]/15">
         <AlertTriangle className="w-12 h-12 text-amber-500 mx-auto mb-3" />
-        <h3 className="text-lg font-bold text-slate-800">Request Not Found</h3>
-        <p className="text-slate-500 text-sm mt-1">This request might have been cancelled or does not exist.</p>
-        <Link to="/discover/requests" className="mt-4 inline-block text-xs font-bold text-indigo-600 hover:underline">
+        <h3 className="text-lg font-bold text-[#1d1c19]">Request Not Found</h3>
+        <p className="text-[#57534e] text-sm mt-1">This request might have been cancelled or does not exist.</p>
+        <Link to="/discover/requests" className="mt-4 inline-block text-xs font-bold text-[#0f3835] hover:underline">
           ← Back to Requests
         </Link>
       </div>
@@ -211,28 +211,28 @@ export const RequestDetailPage: React.FC = () => {
       {/* Back button */}
       <Link
         to="/discover/requests"
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-indigo-600 transition"
+        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#57534e] hover:text-[#0f3835] transition"
       >
         <ChevronLeft className="w-4 h-4" />
         <span>Back to all requests</span>
       </Link>
 
       {/* Main Request Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 p-6 sm:p-8 shadow-sm space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111110]/10 pb-4">
           <div className="flex items-center gap-2">
             <RequestTypeBadge type={request.type} />
             <StatusBadge status={request.status} />
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="flex items-center gap-2 text-xs text-[#57534e]">
             <Clock className="w-3.5 h-3.5" />
             <span>Posted {new Date(request.createdAt).toLocaleDateString()}</span>
           </div>
         </div>
 
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight mb-3">
+          <h1 className="text-2xl font-black text-[#111110] tracking-tight mb-3">
             {request.title}
           </h1>
 
@@ -242,7 +242,7 @@ export const RequestDetailPage: React.FC = () => {
               approximateArea={request.approximateArea}
             />
             {request.category && (
-              <span className="text-xs font-semibold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-md">
+              <span className="text-xs font-semibold bg-[#eae2d3] text-[#3f3c37] px-2.5 py-0.5 rounded-md">
                 {request.category}
               </span>
             )}
@@ -262,12 +262,12 @@ export const RequestDetailPage: React.FC = () => {
             </div>
           )}
 
-          <div className="text-slate-700 text-sm leading-relaxed whitespace-pre-line bg-slate-50/50 p-4 rounded-xl border border-slate-100 mb-6">
+          <div className="text-[#3f3c37] text-sm leading-relaxed whitespace-pre-line bg-[#f4f0e8]/60 p-4 rounded-xl border border-[#111110]/10 mb-6">
             {request.description}
           </div>
 
           {/* Terms Highlight Box */}
-          <div className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100 flex flex-wrap items-center justify-between gap-4 text-sm">
+          <div className="p-4 rounded-xl bg-[#0f3835]/[0.05] border border-[#0f3835]/15 flex flex-wrap items-center justify-between gap-4 text-sm">
             {request.type === 'PAID' && (
               <div className="flex items-center gap-2 text-emerald-900 font-bold">
                 <IndianRupee className="w-5 h-5 text-emerald-600" />
@@ -275,14 +275,14 @@ export const RequestDetailPage: React.FC = () => {
               </div>
             )}
             {request.type === 'SKILL_EXCHANGE' && (
-              <div className="flex items-center gap-2 text-indigo-900 font-bold">
-                <Repeat className="w-5 h-5 text-indigo-600" />
+              <div className="flex items-center gap-2 text-[#111110] font-bold">
+                <Repeat className="w-5 h-5 text-[#0f3835]" />
                 <span>Exchanging Skill: {request.exchangeSkill?.name || 'Peer Knowledge'}</span>
               </div>
             )}
             {request.type === 'SOCIAL' && (
               <div className="flex items-center gap-2 text-purple-900 font-bold">
-                <Sparkles className="w-5 h-5 text-purple-600" />
+                <Sparkles className="w-5 h-5 text-[#0f3835]" />
                 <span>Social Format: {request.socialVibe || 'Study / Hackathon Collaboration'}</span>
               </div>
             )}
@@ -299,17 +299,17 @@ export const RequestDetailPage: React.FC = () => {
         </div>
 
         {/* Requester Info Bar */}
-        <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+        <div className="flex items-center justify-between pt-4 border-t border-[#111110]/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-[#eae2d3] text-[#3f3c37] flex items-center justify-center font-bold">
               {request.requester?.name?.charAt(0) || <User className="w-5 h-5" />}
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+              <div className="text-sm font-bold text-[#111110] flex items-center gap-1.5">
                 {request.requester?.name || 'Student'}
                 <VerifiedBadge status={request.requester?.verificationStatus} showText={false} />
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-[#57534e]">
                 {request.requester?.college?.name || 'Mumbai Student'}
               </div>
             </div>
@@ -318,14 +318,14 @@ export const RequestDetailPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Link
               to={`/profile/${request.requesterId}`}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition"
+              className="px-3 py-1.5 rounded-xl border border-[#111110]/15 hover:bg-[#111110]/[0.04] text-xs font-bold text-[#3f3c37] transition"
             >
               Public Profile
             </Link>
             {!isOwner && (
               <button
                 onClick={() => handleStartChat(request.requesterId)}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 flex items-center gap-1 transition"
+                className="px-3 py-1.5 rounded-xl bg-[#eae2d3] hover:bg-[#dfd6c5] text-xs font-bold text-[#1d1c19] flex items-center gap-1 transition"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Message</span>
@@ -338,16 +338,16 @@ export const RequestDetailPage: React.FC = () => {
       {/* Conditional Section: OWNER View (Offers List) vs NON-OWNER View (Make an Offer Form) */}
       {isOwner ? (
         /* Owner View: Offers Received */
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+        <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 p-6 sm:p-8 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Handshake className="w-5 h-5 text-indigo-600" />
+            <h2 className="text-lg font-bold text-[#111110] flex items-center gap-2">
+              <Handshake className="w-5 h-5 text-[#0f3835]" />
               Offers Received ({offers.length})
             </h2>
           </div>
 
           {offers.length === 0 ? (
-            <div className="py-10 text-center text-slate-400">
+            <div className="py-10 text-center text-[#78716c]">
               <Clock className="w-10 h-10 mx-auto mb-2 opacity-40" />
               <p className="text-sm">No offers received yet. Your request is visible to verified students nearby.</p>
             </div>
@@ -356,19 +356,19 @@ export const RequestDetailPage: React.FC = () => {
               {offers.map((offer) => (
                 <div
                   key={offer.id}
-                  className="p-4 rounded-xl border border-slate-100 hover:border-indigo-100 bg-slate-50/50 space-y-3"
+                  className="p-4 rounded-xl border border-[#111110]/10 hover:border-[#0f3835]/15 bg-[#f4f0e8]/60 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-full bg-[#0f3835]/10 text-[#0f3835] font-bold text-xs flex items-center justify-center">
                         {offer.offeringUser?.name?.charAt(0) || 'U'}
                       </div>
                       <div>
-                        <div className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                        <div className="text-sm font-bold text-[#111110] flex items-center gap-1.5">
                           {offer.offeringUser?.name}
                           <VerifiedBadge status={offer.offeringUser?.verificationStatus} showText={false} />
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-xs text-[#57534e]">
                           {offer.offeringUser?.college?.name}
                         </div>
                       </div>
@@ -376,13 +376,13 @@ export const RequestDetailPage: React.FC = () => {
                     <StatusBadge status={offer.status} />
                   </div>
 
-                  <p className="text-xs text-slate-700 bg-white p-3 rounded-lg border border-slate-100 leading-relaxed">
+                  <p className="text-xs text-[#3f3c37] bg-[#fbfaf6] p-3 rounded-lg border border-[#111110]/10 leading-relaxed">
                     "{offer.message}"
                   </p>
 
                   {/* Counter terms info */}
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <div className="font-semibold text-slate-700">
+                    <div className="font-semibold text-[#3f3c37]">
                       {offer.proposedPrice && `Proposed Price: ₹${offer.proposedPrice}`}
                       {offer.proposedSkill && `Proposed Skill: ${offer.proposedSkill.name}`}
                     </div>
@@ -391,13 +391,13 @@ export const RequestDetailPage: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleDeclineOffer(offer.id)}
-                          className="px-3 py-1.5 rounded-lg border border-slate-200 text-rose-600 hover:bg-rose-50 font-bold text-xs transition"
+                          className="px-3 py-1.5 rounded-lg border border-[#111110]/15 text-rose-600 hover:bg-rose-50 font-bold text-xs transition"
                         >
                           Decline
                         </button>
                         <button
                           onClick={() => handleAcceptOffer(offer.id)}
-                          className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition"
+                          className="px-4 py-1.5 rounded-lg bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-xs shadow-sm transition"
                         >
                           Accept Offer & Create Task
                         </button>
@@ -448,15 +448,15 @@ export const RequestDetailPage: React.FC = () => {
             </div>
 
             {/* Custom Proposal Form */}
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
-              <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Send className="w-5 h-5 text-indigo-600" />
+            <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/15 p-6 sm:p-8 shadow-sm space-y-4">
+              <h2 className="text-lg font-bold text-[#111110] flex items-center gap-2">
+                <Send className="w-5 h-5 text-[#0f3835]" />
                 Or Propose Custom Terms
               </h2>
 
             <form onSubmit={handleCreateOffer} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+                <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                   Your Proposal Message
                 </label>
                 <textarea
@@ -465,17 +465,17 @@ export const RequestDetailPage: React.FC = () => {
                   placeholder="Introduce yourself, your experience with this topic, and when you're available..."
                   value={offerMessage}
                   onChange={(e) => setOfferMessage(e.target.value)}
-                  className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-3 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
                 />
               </div>
 
               {request.type === 'PAID' && (
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                     Your Rate / Counter-Price (₹ INR)
                   </label>
                   <div className="relative max-w-xs">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#78716c]">
                       <IndianRupee className="w-4 h-4" />
                     </div>
                     <input
@@ -484,7 +484,7 @@ export const RequestDetailPage: React.FC = () => {
                       step="50"
                       value={counterPrice ?? ''}
                       onChange={(e) => setCounterPrice(Number(e.target.value))}
-                      className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full pl-9 pr-3 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
                     />
                   </div>
                 </div>
@@ -492,13 +492,13 @@ export const RequestDetailPage: React.FC = () => {
 
               {request.type === 'SKILL_EXCHANGE' && (
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+                  <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
                     Skill You Are Willing to Teach
                   </label>
                   <select
                     value={counterSkillId}
                     onChange={(e) => setCounterSkillId(e.target.value)}
-                    className="w-full max-w-xs p-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full max-w-xs p-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
                   >
                     {skillsList.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -512,7 +512,7 @@ export const RequestDetailPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submittingOffer}
-                className="py-2.5 px-5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition disabled:opacity-50 flex items-center gap-2"
+                className="py-2.5 px-5 rounded-xl bg-[#111110] hover:bg-[#0f3835] text-white font-bold text-sm shadow-sm transition disabled:opacity-50 flex items-center gap-2"
               >
                 {submittingOffer ? (
                   <>
@@ -539,11 +539,11 @@ export const RequestDetailPage: React.FC = () => {
         title="Cancel This Request"
       >
         <div className="space-y-4">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[#3f3c37]">
             Cancelling will close this request to new offers and decline any pending proposals.
           </p>
           <div>
-            <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold uppercase text-[#3f3c37] mb-1.5">
               Reason for Cancellation (optional)
             </label>
             <input
@@ -551,13 +551,13 @@ export const RequestDetailPage: React.FC = () => {
               placeholder="e.g. Found help elsewhere, no longer needed"
               value={cancelReason}
               onChange={(e) => setCancelReason(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full p-2.5 bg-[#f4f0e8] border border-[#111110]/15 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110]"
             />
           </div>
           <div className="flex justify-end gap-3 pt-2">
             <button
               onClick={() => setCancelModalOpen(false)}
-              className="px-4 py-2 rounded-xl text-slate-600 hover:bg-slate-100 font-bold text-sm"
+              className="px-4 py-2 rounded-xl text-[#3f3c37] hover:bg-[#eae2d3] font-bold text-sm"
             >
               Keep Request Open
             </button>
