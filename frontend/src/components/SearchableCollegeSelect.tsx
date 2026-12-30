@@ -10,6 +10,7 @@ interface SearchableCollegeSelectProps {
   placeholder?: string;
   error?: string;
   disabled?: boolean;
+  variant?: 'default' | 'editorial';
 }
 
 const COMMON_ACRONYMS: Record<string, string[]> = {
@@ -51,7 +52,9 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
   placeholder = 'Select College / University...',
   error,
   disabled = false,
+  variant = 'default',
 }) => {
+  const isEditorial = variant === 'editorial';
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
@@ -139,39 +142,67 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
             setIsOpen(!isOpen);
           }
         }}
-        className={`w-full flex items-center justify-between pl-3.5 pr-3 py-2.5 bg-slate-50 border rounded-xl text-sm transition cursor-pointer select-none ${
-          disabled
-            ? 'opacity-60 cursor-not-allowed border-slate-200'
-            : isOpen
-              ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-white'
-              : error
-                ? 'border-red-400 bg-red-50/20'
-                : 'border-slate-200 hover:border-slate-300 hover:bg-white'
-        }`}
+        className={
+          isEditorial
+            ? `w-full flex items-center justify-between py-3 bg-transparent border-0 border-b text-sm sm:text-base transition cursor-pointer select-none ${
+                disabled
+                  ? 'opacity-60 cursor-not-allowed border-[#111110]/20'
+                  : isOpen
+                    ? 'border-[#111110]'
+                    : error
+                      ? 'border-red-600'
+                      : 'border-[#111110]/30 hover:border-[#111110]/60'
+              }`
+            : `w-full flex items-center justify-between pl-3.5 pr-3 py-2.5 bg-[#f4f0e8] border rounded-xl text-sm transition cursor-pointer select-none ${
+                disabled
+                  ? 'opacity-60 cursor-not-allowed border-[#111110]/15'
+                  : isOpen
+                    ? 'border-[#111110] ring-2 ring-[#0f3835]/20 bg-[#fbfaf6]'
+                    : error
+                      ? 'border-red-400 bg-red-50/20'
+                      : 'border-[#111110]/15 hover:border-[#111110]/30 hover:bg-[#fbfaf6]'
+              }`
+        }
       >
         <div className="flex items-center gap-2.5 overflow-hidden pr-2">
           {loading ? (
-            <Loader2 className="w-4 h-4 text-indigo-600 animate-spin shrink-0" />
-          ) : (
-            <Building
-              className={`w-4 h-4 shrink-0 ${
-                selectedCollege ? 'text-indigo-600' : 'text-slate-400'
+            <Loader2
+              className={`w-4 h-4 animate-spin shrink-0 ${
+                isEditorial ? 'text-[#111110]' : 'text-[#0f3835]'
               }`}
             />
-          )}
+          ) : !isEditorial ? (
+            <Building
+              className={`w-4 h-4 shrink-0 ${
+                selectedCollege ? 'text-[#0f3835]' : 'text-[#78716c]'
+              }`}
+            />
+          ) : null}
 
           {selectedCollege ? (
             <div className="truncate text-left leading-tight">
-              <span className="font-semibold text-slate-900 block truncate">
+              <span
+                className={`font-semibold block truncate ${
+                  isEditorial ? 'text-[#111110]' : 'text-[#111110]'
+                }`}
+              >
                 {selectedCollege.name}
               </span>
-              <span className="text-[11px] text-slate-500 block truncate">
+              <span
+                className={`text-[11px] block truncate ${
+                  isEditorial ? 'text-[#57534e]' : 'text-[#57534e]'
+                }`}
+              >
                 {selectedCollege.area ? `${selectedCollege.area}, ` : ''}
                 {selectedCollege.city || 'Mumbai'}
               </span>
             </div>
           ) : (
-            <span className="text-slate-500 truncate">
+            <span
+              className={`truncate ${
+                isEditorial ? 'text-[#111110]/40' : 'text-[#57534e]'
+              }`}
+            >
               {loading ? 'Loading colleges directory...' : placeholder}
             </span>
           )}
@@ -182,15 +213,25 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
             <button
               type="button"
               onClick={handleClear}
-              className="p-1 hover:bg-slate-200 rounded-lg text-slate-400 hover:text-slate-600 transition"
+              className={`p-1 rounded-lg transition ${
+                isEditorial
+                  ? 'hover:bg-[#111110]/10 text-[#57534e] hover:text-[#111110]'
+                  : 'hover:bg-[#dfd6c5] text-[#78716c] hover:text-[#111110]'
+              }`}
               title="Clear selection"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
           <ChevronDown
-            className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${
-              isOpen ? 'rotate-180 text-indigo-600' : ''
+            className={`w-4 h-4 transition-transform duration-200 ${
+              isEditorial
+                ? isOpen
+                  ? 'rotate-180 text-[#111110]'
+                  : 'text-[#57534e]'
+                : isOpen
+                  ? 'rotate-180 text-[#0f3835]'
+                  : 'text-[#78716c]'
             }`}
           />
         </div>
@@ -201,40 +242,72 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
 
       {/* Searchable Dropdown Popup */}
       {isOpen && (
-        <div className="absolute z-50 left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+        <div
+          className={`absolute z-50 left-0 right-0 mt-1.5 rounded-2xl shadow-xl overflow-hidden ${
+            isEditorial
+              ? 'bg-[#f7f3eb] border border-[#111110]/20'
+              : 'bg-[#fbfaf6] border border-[#111110]/15 animate-in fade-in zoom-in-95 duration-150'
+          }`}
+        >
           {/* Search Header */}
-          <div className="p-2.5 border-b border-slate-100 bg-slate-50/70">
+          <div
+            className={`p-2.5 border-b ${
+              isEditorial
+                ? 'border-[#111110]/10 bg-[#f0ebe1]'
+                : 'border-[#111110]/10 bg-[#f0ebe1]/80'
+            }`}
+          >
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search
+                className={`w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${
+                  isEditorial ? 'text-[#57534e]' : 'text-[#78716c]'
+                }`}
+              />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search college, area, or acronym (e.g. Thakur, VJTI, SPIT)..."
-                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                className={
+                  isEditorial
+                    ? 'w-full pl-9 pr-8 py-2 bg-[#f7f3eb] border border-[#111110]/20 rounded-xl text-xs sm:text-sm text-[#111110] placeholder:text-[#57534e]/70 focus:outline-none focus:border-[#111110] transition'
+                    : 'w-full pl-9 pr-8 py-2 bg-[#fbfaf6] border border-[#111110]/15 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3835]/25 focus:border-[#111110] focus:border-[#111110] transition'
+                }
               />
               {searchTerm && (
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#78716c] hover:text-[#111110] p-0.5"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <div className="flex items-center justify-between px-1 pt-2 text-[11px] text-slate-500">
+            <div
+              className={`flex items-center justify-between px-1 pt-2 text-[11px] ${
+                isEditorial ? 'text-[#57534e]' : 'text-[#57534e]'
+              }`}
+            >
               <span>Mumbai Metropolitan Region Colleges</span>
-              <span className="font-semibold text-indigo-600">
+              <span
+                className={`font-semibold ${
+                  isEditorial ? 'text-[#111110]' : 'text-[#0f3835]'
+                }`}
+              >
                 {filteredColleges.length} {filteredColleges.length === 1 ? 'result' : 'colleges'}
               </span>
             </div>
           </div>
 
           {/* College Options List */}
-          <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 py-1">
+          <div
+            className={`max-h-64 overflow-y-auto divide-y py-1 ${
+              isEditorial ? 'divide-[#111110]/10' : 'divide-[#111110]/10'
+            }`}
+          >
             {filteredColleges.length > 0 ? (
               filteredColleges.map((c) => {
                 const isSelected = c.id === selectedCollegeId;
@@ -251,17 +324,29 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
                       }
                     }}
                     className={`px-3.5 py-2.5 flex items-start justify-between gap-3 text-left transition cursor-pointer select-none ${
-                      isSelected
-                        ? 'bg-indigo-50/80 text-indigo-950 font-semibold'
-                        : 'hover:bg-slate-50 text-slate-800'
+                      isEditorial
+                        ? isSelected
+                          ? 'bg-[#111110]/10 text-[#111110] font-semibold'
+                          : 'hover:bg-[#111110]/5 text-[#111110]'
+                        : isSelected
+                          ? 'bg-[#0f3835]/[0.08] text-[#111110] font-semibold'
+                          : 'hover:bg-[#111110]/[0.04] text-[#1d1c19]'
                     }`}
                   >
                     <div className="space-y-0.5 min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-semibold leading-tight text-slate-900">
+                      <div
+                        className={`text-xs sm:text-sm font-semibold leading-tight ${
+                          isEditorial ? 'text-[#111110]' : 'text-[#111110]'
+                        }`}
+                      >
                         {c.name}
                       </div>
-                      <div className="text-[11px] text-slate-500 flex items-center gap-1">
-                        <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                      <div
+                        className={`text-[11px] flex items-center gap-1 ${
+                          isEditorial ? 'text-[#57534e]' : 'text-[#57534e]'
+                        }`}
+                      >
+                        <MapPin className="w-3 h-3 shrink-0 opacity-70" />
                         <span className="truncate">
                           {c.area ? `${c.area}, ` : ''}
                           {c.city || 'Mumbai'}
@@ -270,7 +355,11 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
                     </div>
 
                     {isSelected && (
-                      <div className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                      <div
+                        className={`w-5 h-5 rounded-full text-white flex items-center justify-center shrink-0 mt-0.5 ${
+                          isEditorial ? 'bg-[#111110] text-[#f0ebe1]' : 'bg-[#111110]'
+                        }`}
+                      >
                         <Check className="w-3 h-3" />
                       </div>
                     )}
@@ -279,10 +368,10 @@ export const SearchableCollegeSelect: React.FC<SearchableCollegeSelectProps> = (
               })
             ) : (
               <div className="py-8 px-4 text-center space-y-1.5">
-                <p className="text-xs sm:text-sm font-medium text-slate-600">
+                <p className="text-xs sm:text-sm font-medium text-[#3f3c37]">
                   No colleges found matching "{searchTerm}"
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#78716c]">
                   Try searching by area (e.g. Kandivali, Andheri, Borivali) or acronym.
                 </p>
               </div>
