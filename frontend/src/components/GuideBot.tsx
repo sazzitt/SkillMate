@@ -32,7 +32,7 @@ const FAQ_SUGGESTIONS = [
   'Where are my active tasks?',
 ];
 
-export const GuideBot: React.FC = () => {
+export const GuideBot: React.FC<{ liftOnMobile?: boolean }> = ({ liftOnMobile = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<GuideMessage[]>([
@@ -150,45 +150,49 @@ export const GuideBot: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div
+      className={`fixed right-4 sm:right-6 z-50 font-whatsapp ${
+        liftOnMobile ? 'bottom-24 sm:bottom-5' : 'bottom-5 sm:bottom-6'
+      }`}
+    >
       {/* Floating Trigger Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="flex items-center gap-2 px-4 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 group"
+          className="flex items-center gap-2 px-4 py-3 bg-[#111110] hover:bg-[#0f3835] text-[#f0ebe1] rounded-full shadow-lg hover:shadow-xl border border-white/10 transition-all transform hover:-translate-y-0.5 group"
           aria-label="Open SkillMate GuideBot"
         >
           <div className="relative">
             <Bot className="w-5 h-5" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-indigo-600"></span>
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full border border-[#111110]"></span>
           </div>
-          <span className="font-bold text-xs pr-1">GuideBot</span>
+          <span className="font-medium text-xs tracking-wide pr-1">GuideBot</span>
         </button>
       )}
 
       {/* GuideBot Chat Window */}
       {isOpen && (
-        <div className="w-[360px] sm:w-[400px] h-[520px] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="w-[360px] sm:w-[400px] h-[520px] bg-[#fbfaf6] rounded-3xl shadow-2xl border border-[#111110]/15 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-5 py-4 flex items-center justify-between">
+          <div className="bg-[#111110] text-[#f0ebe1] px-5 py-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20">
-                <Bot className="w-5 h-5 text-white" />
+              <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center border border-white/15">
+                <Bot className="w-4 h-4 text-[#f0ebe1]" />
               </div>
               <div>
-                <div className="font-black text-sm flex items-center gap-1.5">
-                  SkillMate GuideBot
-                  <span className="text-[10px] bg-emerald-400/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded-full border border-emerald-400/30">
+                <div className="font-semibold text-sm flex items-center gap-2">
+                  GuideBot
+                  <span className="text-[10px] bg-emerald-400/20 text-emerald-300 font-medium px-2 py-0.5 rounded-full border border-emerald-400/25">
                     Online
                   </span>
                 </div>
-                <div className="text-[11px] text-indigo-200">Platform Assistant & FAQs</div>
+                <div className="text-[11px] text-[#f0ebe1]/65">Platform Assistant &amp; FAQs</div>
               </div>
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition"
+              className="p-1.5 rounded-full hover:bg-white/10 text-white/80 hover:text-white transition"
               aria-label="Close GuideBot"
             >
               <X className="w-5 h-5" />
@@ -196,12 +200,12 @@ export const GuideBot: React.FC = () => {
           </div>
 
           {/* Quick FAQ Pills */}
-          <div className="bg-slate-50 border-b border-slate-100 p-2.5 overflow-x-auto flex gap-1.5 no-scrollbar">
+          <div className="bg-[#f0ebe1] border-b border-[#111110]/10 p-2.5 overflow-x-auto flex gap-1.5 no-scrollbar">
             {FAQ_SUGGESTIONS.map((faq, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSend(faq)}
-                className="shrink-0 text-[11px] font-semibold bg-white border border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600 px-2.5 py-1 rounded-lg transition"
+                className="shrink-0 text-[11px] font-medium bg-[#fbfaf6] border border-[#111110]/15 text-[#3f3c37] hover:border-[#111110] hover:text-[#111110] px-3 py-1 rounded-full transition"
               >
                 {faq}
               </button>
@@ -209,7 +213,7 @@ export const GuideBot: React.FC = () => {
           </div>
 
           {/* Messages Body */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-slate-50/50 text-xs">
+          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#f4f0e8]/60 text-xs">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -218,8 +222,8 @@ export const GuideBot: React.FC = () => {
                 <div
                   className={`p-3 rounded-2xl max-w-[85%] leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-indigo-600 text-white rounded-br-none shadow-sm'
-                      : 'bg-white text-slate-800 border border-slate-200/80 rounded-bl-none shadow-sm'
+                      ? 'bg-[#111110] text-[#f0ebe1] rounded-br-sm'
+                      : 'bg-[#fbfaf6] text-[#111110] border border-[#111110]/10 rounded-bl-sm'
                   }`}
                 >
                   {msg.text}
@@ -233,7 +237,7 @@ export const GuideBot: React.FC = () => {
                         key={idx}
                         to={link.path}
                         onClick={() => setIsOpen(false)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] hover:bg-indigo-100 border border-indigo-100 transition"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0f3835]/10 text-[#0f3835] font-medium text-[11px] hover:bg-[#0f3835]/20 border border-[#0f3835]/20 transition"
                       >
                         <span>{link.label}</span>
                         <ChevronRight className="w-3 h-3" />
@@ -252,19 +256,20 @@ export const GuideBot: React.FC = () => {
               e.preventDefault();
               handleSend();
             }}
-            className="p-3 bg-white border-t border-slate-100 flex items-center gap-2"
+            className="p-3 bg-[#fbfaf6] border-t border-[#111110]/10 flex items-center gap-2"
           >
             <input
               type="text"
               placeholder="Ask a question about SkillMate..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="flex-1 px-3.5 py-2 bg-[#f4f0e8] border border-[#111110]/15 rounded-full text-xs text-[#111110] placeholder:text-[#57534e] focus:outline-none focus:border-[#111110] transition"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              className="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white disabled:opacity-40 transition shadow-sm"
+              className="p-2 rounded-full bg-[#111110] hover:bg-[#0f3835] text-[#f0ebe1] disabled:opacity-35 transition"
+              aria-label="Send message"
             >
               <Send className="w-4 h-4" />
             </button>

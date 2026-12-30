@@ -49,16 +49,16 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                 : toast.type === 'error'
                 ? 'bg-rose-50 border-rose-200 text-rose-900'
-                : 'bg-slate-900 border-slate-800 text-white'
+                : 'bg-[#111110] border-slate-800 text-white'
             }`}
           >
             {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />}
             {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />}
-            {toast.type === 'info' && <Info className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />}
+            {toast.type === 'info' && <Info className="w-5 h-5 text-[#0f3835]/70 shrink-0 mt-0.5" />}
             <div className="flex-1 leading-snug">{toast.message}</div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-600 transition-colors shrink-0"
+              className="text-[#78716c] hover:text-[#111110] transition-colors shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
