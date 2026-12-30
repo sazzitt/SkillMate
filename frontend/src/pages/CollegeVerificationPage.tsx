@@ -120,68 +120,80 @@ export const CollegeVerificationPage: React.FC = () => {
 
   const status = verification?.status || user?.verification?.status || (isVerified ? 'VERIFIED' : user?.verificationStatus || 'UNVERIFIED');
 
+  const inputClass =
+    'w-full bg-transparent border-0 border-b border-[#111110]/30 focus:border-[#111110] py-2.5 text-sm text-[#111110] placeholder:text-[#111110]/35 focus:outline-none transition-colors';
+  const labelClass =
+    'block text-[11px] font-semibold uppercase tracking-[0.2em] text-[#57534e] mb-1.5';
+
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2.5">
-          <ShieldCheck className="w-7 h-7 text-indigo-600" />
+    <div className="max-w-2xl mx-auto space-y-8 pb-12">
+      <div className="space-y-2 border-b border-[#111110]/15 pb-6">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#57534e]">
+          Identity Verification
+        </p>
+        <h1 className="text-3xl sm:text-4xl font-semibold text-[#111110] tracking-[-0.025em]">
           College Student Verification
         </h1>
-        <p className="text-slate-500 text-sm mt-1">
+        <p className="text-[#57534e] text-sm sm:text-[15px] leading-relaxed">
           Verify your active enrollment in a Mumbai Metropolitan Region college to unlock full peer collaboration.
         </p>
       </div>
 
       {/* Current Status Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
-          <span className="text-xs font-bold uppercase text-slate-400">Current Verification State</span>
+      <div className="bg-[#fbfaf6] rounded-2xl border border-[#111110]/10 p-6 sm:p-8">
+        <div className="flex items-center justify-between border-b border-[#111110]/10 pb-4 mb-6">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#57534e]">
+            Current Verification State
+          </span>
           <VerifiedBadge status={status} />
         </div>
 
         {status === 'VERIFIED' ? (
-          <div className="text-center py-6 space-y-3">
-            <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
-              <CheckCircle2 className="w-9 h-9" />
+          <div className="text-center py-8 space-y-3">
+            <div className="w-14 h-14 bg-[#0f3835]/10 text-[#0f3835] rounded-full flex items-center justify-center mx-auto border border-[#0f3835]/20">
+              <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h2 className="text-xl font-black text-slate-900">You Are a Verified Student!</h2>
-            <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#111110]">
+              You Are a Verified Student
+            </h2>
+            <p className="text-[#57534e] text-sm max-w-md mx-auto leading-relaxed">
               Your college enrollment is confirmed. You have full access to discover students, post requests, make offers, and message peers across MMR campuses.
             </p>
             {(verification?.college || user?.verification?.college) && (
-              <div className="inline-block mt-2 px-4 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">
+              <div className="inline-block mt-2 px-4 py-1.5 rounded-full bg-[#111110]/[0.06] text-[#111110] text-xs font-medium">
                 {verification?.college?.name || user?.verification?.college?.name}
               </div>
             )}
           </div>
         ) : status === 'PENDING' ? (
-          <div className="text-center py-6 space-y-3">
-            <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
-              <Clock className="w-9 h-9" />
+          <div className="text-center py-8 space-y-3">
+            <div className="w-14 h-14 bg-amber-100/80 text-amber-800 rounded-full flex items-center justify-center mx-auto border border-amber-900/15">
+              <Clock className="w-7 h-7" />
             </div>
-            <h2 className="text-xl font-black text-slate-900">Verification Under Review</h2>
-            <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-[#111110]">
+              Verification Under Review
+            </h2>
+            <p className="text-[#57534e] text-sm max-w-md mx-auto leading-relaxed">
               We received your student ID submission. Campus moderators review documents within a few hours. You will receive an instant notification once approved.
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100 text-xs text-indigo-900 space-y-1">
-              <div className="font-bold flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="p-4 rounded-xl bg-[#0f3835]/[0.06] border border-[#0f3835]/15 text-xs sm:text-[13px] text-[#0f3835] space-y-1">
+              <div className="font-semibold flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4" />
                 <span>Instant Domain Verification</span>
               </div>
-              <p className="leading-relaxed">
-                Using an institutional `.edu` or registered college email instantly verifies your student account without waiting for manual document review!
+              <p className="leading-relaxed text-[#1d4b47]">
+                Using an institutional <span className="font-medium">.edu</span> or registered college email instantly verifies your student account without waiting for manual document review.
               </p>
             </div>
 
             {/* College Selection */}
-            <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                Select Your College / University
-              </label>
+            <div className="relative z-30">
+              <label className={labelClass}>Select Your College / University</label>
               <SearchableCollegeSelect
+                variant="editorial"
                 colleges={colleges}
                 selectedCollegeId={selectedCollegeId}
                 onChange={(id) => setSelectedCollegeId(id)}
@@ -191,155 +203,117 @@ export const CollegeVerificationPage: React.FC = () => {
             </div>
 
             {/* Department and Year of Study */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                  Department / Branch
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <GraduationCap className="w-4 h-4" />
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Computer Engineering"
-                    value={department}
-                    onChange={(e) => setDepartment(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                </div>
+                <label className={labelClass}>Department / Branch</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. Computer Engineering"
+                  value={department}
+                  onChange={(e) => setDepartment(e.target.value)}
+                  className={inputClass}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                  Year of Study
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <select
-                    value={yearOfStudy}
-                    onChange={(e) => setYearOfStudy(Number(e.target.value))}
-                    className="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    <option value={1}>1st Year (Freshman)</option>
-                    <option value={2}>2nd Year (Sophomore)</option>
-                    <option value={3}>3rd Year (Junior)</option>
-                    <option value={4}>4th Year (Senior)</option>
-                    <option value={5}>5th Year / Postgrad</option>
-                  </select>
-                </div>
+                <label className={labelClass}>Year of Study</label>
+                <select
+                  value={yearOfStudy}
+                  onChange={(e) => setYearOfStudy(Number(e.target.value))}
+                  className={`${inputClass} bg-[#fbfaf6] cursor-pointer`}
+                >
+                  <option value={1}>1st Year (Freshman)</option>
+                  <option value={2}>2nd Year (Sophomore)</option>
+                  <option value={3}>3rd Year (Junior)</option>
+                  <option value={4}>4th Year (Senior)</option>
+                  <option value={5}>5th Year / Postgrad</option>
+                </select>
               </div>
             </div>
 
             {/* ID Type & Student ID / Enrollment Number */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                  ID Type
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <CreditCard className="w-4 h-4" />
-                  </div>
-                  <select
-                    value={idType}
-                    onChange={(e) => setIdType(e.target.value)}
-                    className="w-full pl-10 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    <option value="College ID">College ID</option>
-                    <option value="Student ID">Student ID</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
+                <label className={labelClass}>ID Type</label>
+                <select
+                  value={idType}
+                  onChange={(e) => setIdType(e.target.value)}
+                  className={`${inputClass} bg-[#fbfaf6] cursor-pointer`}
+                >
+                  <option value="College ID">College ID</option>
+                  <option value="Student ID">Student ID</option>
+                  <option value="Other">Other</option>
+                </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                  Student ID / Roll Number
-                </label>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                    <Hash className="w-4 h-4" />
-                  </div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. TCET202301"
-                    value={enrollmentId}
-                    onChange={(e) => setEnrollmentId(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
-                </div>
+                <label className={labelClass}>Student ID / Roll Number</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. TCET202301"
+                  value={enrollmentId}
+                  onChange={(e) => setEnrollmentId(e.target.value)}
+                  className={inputClass}
+                />
               </div>
             </div>
 
             {/* Institutional College Email */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                College Email (Instant Verification)
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <input
-                  type="email"
-                  placeholder="name@tcetmumbai.in or rollno@vjti.ac.in"
-                  value={collegeEmail}
-                  onChange={(e) => setCollegeEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
+              <label className={labelClass}>College Email (Instant Verification)</label>
+              <input
+                type="email"
+                placeholder="name@tcetmumbai.in or rollno@vjti.ac.in"
+                value={collegeEmail}
+                onChange={(e) => setCollegeEmail(e.target.value)}
+                className={inputClass}
+              />
             </div>
 
-            <div className="relative flex items-center justify-center my-3">
-              <div className="border-t border-slate-200 w-full" />
-              <span className="bg-white px-3 text-xs font-bold text-slate-400 uppercase">OR</span>
-              <div className="border-t border-slate-200 w-full" />
+            <div className="relative flex items-center justify-center my-2">
+              <div className="border-t border-[#111110]/15 w-full" />
+              <span className="bg-[#fbfaf6] px-3 text-[11px] font-semibold text-[#57534e] uppercase tracking-[0.2em]">
+                or
+              </span>
+              <div className="border-t border-[#111110]/15 w-full" />
             </div>
 
             {/* Student ID Document URL */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-700 mb-1.5">
-                Student ID Document URL / Photo Reference
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <FileCheck className="w-4 h-4" />
-                </div>
-                <input
-                  type="url"
-                  placeholder="https://drive.google.com/... or https://imgur.com/student-id.jpg"
-                  value={documentUrl}
-                  onChange={(e) => setDocumentUrl(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Upload a link to your campus ID card or fee receipt if you do not have an official college email.
+              <label className={labelClass}>Student ID Document URL / Photo Reference</label>
+              <input
+                type="url"
+                placeholder="https://drive.google.com/... or student-id.jpg"
+                value={documentUrl}
+                onChange={(e) => setDocumentUrl(e.target.value)}
+                className={inputClass}
+              />
+              <p className="text-xs text-[#57534e] mt-1.5">
+                Share a link to your campus ID card or fee receipt if you do not have an official college email.
               </p>
             </div>
 
-            <button
-              type="submit"
-              disabled={submitting || loadingColleges}
-              className="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-200 flex items-center justify-center gap-2 transition disabled:opacity-50"
-            >
-              {submitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Submitting verification...</span>
-                </>
-              ) : (
-                <>
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Submit Student Verification</span>
-                </>
-              )}
-            </button>
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={submitting || loadingColleges}
+                className="w-full py-3.5 px-6 rounded-full bg-[#111110] hover:bg-[#0f3835] text-[#f0ebe1] font-medium text-sm tracking-wide flex items-center justify-center gap-2 transition disabled:opacity-50"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting verification...</span>
+                  </>
+                ) : (
+                  <>
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Submit Student Verification</span>
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         )}
       </div>
